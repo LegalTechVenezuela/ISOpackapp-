@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ISOpackapp — Normas ISO</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#0f1e3d;--gold:#b8973a;--gold-light:#d4b25a;--gold-bg:#fdf8ee;--cream:#f9f7f2;--white:#fff;--text-dark:#0f1e3d;--text-mid:#3d4f72;--text-light:#6b7a99;--border:#dde3f0;--border-gold:#e8d89a;--vr:#cf142b;--vy:#f4b900;--vb:#003893;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text-dark);min-height:100vh;font-size:15px;line-height:1.6;}
+header{background:var(--navy);padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:62px;border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:100;}
+.lb{width:36px;height:36px;background:var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:18px;font-weight:600;color:var(--navy);}
+.lt{font-family:'Playfair Display',serif;font-size:19px;font-weight:600;color:#fff;}
+.ls{font-size:10px;color:var(--gold-light);letter-spacing:.08em;text-transform:uppercase;margin-top:-2px;}
+.hero{background:var(--navy);padding:2.5rem 1.5rem 2rem;text-align:center;border-bottom:1px solid rgba(184,151,58,.3);}
+.hero h1{font-family:'Playfair Display',serif;font-size:2rem;font-weight:600;color:#fff;margin-bottom:.4rem;}
+.hero h1 span{color:var(--gold-light);}
+.hero p{color:rgba(255,255,255,.58);font-size:13.5px;max-width:600px;margin:0 auto 1.5rem;}
+.sw{max-width:700px;margin:0 auto;display:flex;border:1.5px solid var(--gold);border-radius:13px;overflow:hidden;background:#fff;}
+.sw input{flex:1;border:none;outline:none;padding:13px 16px;font-family:'DM Sans',sans-serif;font-size:15px;color:var(--text-dark);}
+.sw input::placeholder{color:#aab0c4;}
+.bs{background:var(--gold);border:none;cursor:pointer;padding:0 20px;color:var(--navy);font-family:'DM Sans',sans-serif;font-weight:500;font-size:14px;display:flex;align-items:center;gap:7px;transition:background .2s;white-space:nowrap;}
+.bs:hover{background:var(--gold-light);}
+.filters{background:#fff;border-bottom:1px solid var(--border);padding:10px 1.5rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.flab{font-size:12px;color:var(--text-light);margin-right:4px;}
+.ftag{background:var(--cream);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--text-mid);cursor:pointer;transition:all .2s;white-space:nowrap;}
+.ftag:hover,.ftag.on{background:var(--navy);color:#fff;border-color:var(--navy);}
+.tabs{background:#fff;border-bottom:1.5px solid var(--border);padding:0 1.5rem;display:flex;}
+.tb{padding:13px 20px;border:none;background:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text-light);border-bottom:2.5px solid transparent;margin-bottom:-1.5px;transition:all .2s;display:flex;align-items:center;gap:6px;}
+.tb.active{color:var(--navy);border-bottom-color:var(--gold);font-weight:500;}
+.td{width:8px;height:8px;border-radius:50%;}
+.main{max-width:1180px;margin:0 auto;padding:1.75rem 1.5rem;display:grid;grid-template-columns:1fr 290px;gap:1.75rem;align-items:start;}
+@media(max-width:900px){.main{grid-template-columns:1fr;}}
+.rh{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem;flex-wrap:wrap;gap:8px;}
+.rt{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:500;color:var(--navy);}
+.rc{font-size:12px;color:var(--text-light);background:var(--cream);border-radius:20px;padding:3px 12px;border:1px solid var(--border);}
+.card{background:#fff;border:1px solid var(--border);border-radius:13px;padding:1.3rem 1.4rem;margin-bottom:1rem;position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s;}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold);}
+.card:hover{border-color:var(--border-gold);box-shadow:0 4px 20px rgba(15,30,61,.09);}
+.ct{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:.6rem;}
+.inum{background:var(--navy);color:#fff;font-size:11.5px;font-weight:500;padding:3px 11px;border-radius:4px;letter-spacing:.05em;white-space:nowrap;flex-shrink:0;}
+.idate{font-size:11.5px;color:var(--text-light);white-space:nowrap;text-align:right;}
+.iname{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:500;color:var(--text-dark);margin-bottom:.5rem;line-height:1.4;}
+.sbadge{font-size:11px;background:rgba(15,30,61,.07);color:var(--text-mid);padding:2px 9px;border-radius:20px;display:inline-block;margin-bottom:.65rem;}
+.sl{font-size:10.5px;font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px;}
+.st{font-size:13px;color:var(--text-mid);line-height:1.65;margin-bottom:.85rem;}
+.cw{display:flex;flex-wrap:wrap;gap:5px;margin-top:.4rem;}
+.ctag{font-size:11.5px;background:var(--cream);border:1px solid var(--border);color:var(--text-mid);padding:2px 9px;border-radius:20px;}
+.ctag.ven{background:var(--vy);color:var(--navy);border-color:var(--vy);font-weight:500;}
+.vbox{margin-top:.9rem;padding:10px 12px;background:var(--gold-bg);border-radius:6px;border-left:3px solid var(--gold);}
+.vbox .sl{color:var(--vb);}
+.vbox p{font-size:13px;color:var(--text-mid);line-height:1.65;margin-top:4px;}
+.sb{display:flex;flex-direction:column;gap:1.25rem;}
+.sc{background:#fff;border:1px solid var(--border);border-radius:13px;overflow:hidden;}
+.sh{background:var(--navy);padding:12px 16px;display:flex;align-items:center;gap:9px;}
+.sh h3{font-family:'Playfair Display',serif;font-size:14px;font-weight:500;color:#fff;}
+.sbody{padding:.9rem 1.1rem;}
+.qt{display:flex;flex-wrap:wrap;gap:5px;}
+.qtag{background:var(--cream);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--text-mid);cursor:pointer;transition:all .2s;}
+.qtag:hover{background:var(--gold-bg);border-color:var(--border-gold);color:var(--navy);}
+.vni{padding:9px 0;border-bottom:1px solid var(--border);cursor:pointer;}
+.vni:last-child{border-bottom:none;}
+.vni:hover{background:var(--cream);margin:0 -1.1rem;padding:9px 1.1rem;border-radius:4px;}
+.vnn{font-size:11.5px;font-weight:500;color:var(--gold);}
+.vnm{font-size:12.5px;color:var(--text-mid);margin-top:1px;}
+.tc{display:none;}.tc.active{display:block;}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.1rem;}
+@media(max-width:600px){.ig{grid-template-columns:1fr;}}
+.ic{background:#fff;border:1px solid var(--border);border-radius:8px;padding:.9rem 1.1rem;}
+.ic h4{font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;}
+.ic p{font-size:13px;color:var(--text-mid);line-height:1.6;}
+.vb{background:linear-gradient(135deg,var(--vb) 0%,#001f5e 100%);padding:1.5rem;display:flex;align-items:center;gap:1.25rem;}
+.vbt h2{font-family:'Playfair Display',serif;font-size:1.3rem;color:#fff;margin-bottom:3px;}
+.vbt p{font-size:13px;color:rgba(255,255,255,.62);}
+.as{background:#fff;border:1px solid var(--border);border-radius:13px;padding:1.75rem;}
+.as h2{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--navy);margin-bottom:.9rem;}
+.as p{font-size:13.5px;color:var(--text-mid);margin-bottom:.65rem;line-height:1.7;}
+.as ul{padding-left:1.2rem;}
+.as li{font-size:13.5px;color:var(--text-mid);margin-bottom:5px;line-height:1.65;}
+.dv{border:none;border-top:1px solid var(--border);margin:1.1rem 0;}
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--text-light);}
+.empty h3{font-size:15px;color:var(--text-mid);margin-bottom:5px;}
+/* GEMINI */
+.gem-wrap{display:flex;flex-direction:column;gap:1rem;}
+.gem-config{background:#fff;border:1px solid var(--border);border-radius:13px;overflow:hidden;}
+.gem-config-head{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);padding:1.25rem 1.5rem;display:flex;align-items:center;gap:12px;}
+.gem-config-head h2{font-family:'Playfair Display',serif;font-size:1.2rem;color:#fff;}
+.gem-logo{width:34px;height:34px;background:linear-gradient(135deg,#4285f4,#34a853,#fbbc05,#ea4335);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.gem-body{padding:1.25rem 1.5rem;}
+.key-row{display:flex;gap:8px;margin-bottom:.75rem;}
+.key-input{flex:1;border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text-dark);outline:none;transition:border-color .2s;}
+.key-input:focus{border-color:#4285f4;}
+.key-input::placeholder{color:#aab0c4;}
+.btn-connect{background:#4285f4;border:none;color:#fff;padding:0 18px;border-radius:8px;font-family:'DM Sans',sans-serif;font-weight:500;font-size:13.5px;cursor:pointer;transition:background .2s;white-space:nowrap;}
+.btn-connect:hover{background:#3367d6;}
+.btn-connect:disabled{background:#b3c8f7;cursor:not-allowed;}
+.key-status{font-size:12.5px;padding:6px 10px;border-radius:6px;display:none;}
+.key-ok{background:#eaf5ef;color:#1a6b4a;border:1px solid #b6dfc8;}
+.key-err{background:#fce8e8;color:#a32d2d;border:1px solid #f0b3b3;}
+.key-hint{font-size:12px;color:var(--text-light);line-height:1.55;margin-top:.5rem;}
+.key-hint a{color:#4285f4;text-decoration:none;}
+.key-hint a:hover{text-decoration:underline;}
+.chat-box{background:#fff;border:1px solid var(--border);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;}
+.chat-head{background:#1a1a2e;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;}
+.chat-head h3{font-family:'Playfair Display',serif;font-size:15px;color:#fff;display:flex;align-items:center;gap:8px;}
+.chat-status{font-size:11px;padding:2px 10px;border-radius:20px;font-weight:500;}
+.chat-on{background:#d4f7e0;color:#1a6b4a;}
+.chat-off{background:rgba(255,255,255,.15);color:rgba(255,255,255,.6);}
+.chat-msgs{height:420px;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.75rem;scroll-behavior:smooth;}
+.msg{max-width:88%;padding:10px 14px;border-radius:12px;font-size:13.5px;line-height:1.65;}
+.msg-user{align-self:flex-end;background:#1a1a2e;color:#fff;border-bottom-right-radius:3px;}
+.msg-ai{align-self:flex-start;background:var(--cream);color:var(--text-dark);border:1px solid var(--border);border-bottom-left-radius:3px;}
+.msg-ai .gem-badge{font-size:10px;font-weight:500;color:#4285f4;margin-bottom:4px;display:block;}
+.msg-sys{align-self:center;background:transparent;color:var(--text-light);font-size:12px;border:1px dashed var(--border);max-width:96%;}
+.typing{display:flex;gap:5px;align-items:center;padding:10px 14px;background:var(--cream);border:1px solid var(--border);border-radius:12px;border-bottom-left-radius:3px;align-self:flex-start;}
+.typing span{width:7px;height:7px;border-radius:50%;background:#4285f4;animation:tp .9s ease-in-out infinite;}
+.typing span:nth-child(2){animation-delay:.15s;}
+.typing span:nth-child(3){animation-delay:.3s;}
+@keyframes tp{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+.chat-input-row{display:flex;border-top:1px solid var(--border);gap:0;}
+.chat-input{flex:1;border:none;outline:none;padding:14px 16px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text-dark);resize:none;height:52px;max-height:120px;}
+.chat-input::placeholder{color:#aab0c4;}
+.btn-send{background:#4285f4;border:none;color:#fff;padding:0 18px;cursor:pointer;font-size:18px;transition:background .2s;display:flex;align-items:center;justify-content:center;}
+.btn-send:hover{background:#3367d6;}
+.btn-send:disabled{background:#b3c8f7;cursor:not-allowed;}
+.quick-q{display:flex;flex-wrap:wrap;gap:6px;padding:.75rem 1rem;border-top:1px solid var(--border);background:var(--cream);}
+.qq{background:#fff;border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:12px;color:var(--text-mid);cursor:pointer;transition:all .2s;}
+.qq:hover{background:#e8f0fe;border-color:#4285f4;color:#1a1a2e;}
+.free-badge{background:#e8f0fe;border:1px solid #c2d7ff;border-radius:13px;padding:.9rem 1.1rem;display:flex;align-items:flex-start;gap:10px;}
+.free-badge .icon{font-size:20px;flex-shrink:0;margin-top:2px;}
+.free-badge p{font-size:13px;color:var(--text-mid);line-height:1.6;}
+.free-badge strong{color:#1a1a2e;}
+footer{background:var(--navy);border-top:2px solid var(--gold);padding:1.25rem 1.5rem;text-align:center;}
+.f1{font-family:'Playfair Display',serif;font-size:13px;color:var(--gold-light);margin-bottom:3px;}
+.f2{font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.03em;}
+.sect-head{background:rgba(15,30,61,.04);border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin-bottom:.75rem;font-size:12px;font-weight:500;color:var(--text-mid);display:flex;align-items:center;gap:8px;}
+.ncount{background:var(--navy);color:#fff;font-size:11px;padding:1px 8px;border-radius:20px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div style="display:flex;align-items:center;gap:11px">
+    <div class="lb">I</div>
+    <div><div class="lt">ISOpackapp</div><div class="ls">Consulta Internacional de Normas ISO</div></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:3px">
+    <div style="width:6px;height:26px;border-radius:2px;background:var(--vr)"></div>
+    <div style="width:6px;height:26px;border-radius:2px;background:var(--vy)"></div>
+    <div style="width:6px;height:26px;border-radius:2px;background:var(--vb)"></div>
+    <span style="font-size:11px;color:rgba(255,255,255,.45);margin-left:5px">Venezuela</span>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Normas <span>ISO</span> — Base de Datos Completa</h1>
+  <p>Busca por número (ISO 9001), tema (calidad), sector (petrolero) o nombre en español. Más de 110 normas ISO con apartado especial para Venezuela.</p>
+  <div class="sw">
+    <input type="text" id="si" placeholder="Ej: 9001 · gestión de calidad · ambiental · petrolero · alimentos · seguridad…"/>
+    <button class="bs" onclick="doSearch()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Buscar
+    </button>
+  </div>
+</div>
+
+<div class="filters">
+  <span class="flab">Filtrar por área:</span>
+  <span class="ftag on" onclick="filterSector(this,'')">Todas</span>
+  <span class="ftag" onclick="filterSector(this,'Gestión')">Gestión</span>
+  <span class="ftag" onclick="filterSector(this,'Ambiental')">Ambiental</span>
+  <span class="ftag" onclick="filterSector(this,'Seguridad')">Seguridad</span>
+  <span class="ftag" onclick="filterSector(this,'Tecnología')">TI / Tecnología</span>
+  <span class="ftag" onclick="filterSector(this,'Alimentos')">Alimentos</span>
+  <span class="ftag" onclick="filterSector(this,'Salud')">Salud / Médico</span>
+  <span class="ftag" onclick="filterSector(this,'Petróleo')">Petróleo y Gas</span>
+  <span class="ftag" onclick="filterSector(this,'Construcción')">Construcción</span>
+  <span class="ftag" onclick="filterSector(this,'Laboratorio')">Laboratorios</span>
+  <span class="ftag" onclick="filterSector(this,'Transporte')">Transporte</span>
+  <span class="ftag" onclick="filterSector(this,'Compliance')">Compliance</span>
+  <span class="ftag" onclick="filterSector(this,'Turismo')">Turismo</span>
+  <span class="ftag" onclick="filterSector(this,'Educación')">Educación</span>
+  <span class="ftag" onclick="filterSector(this,'Metrología')">Metrología</span>
+  <span class="ftag" onclick="filterSector(this,'Naval')">Naval / Marítimo</span>
+  <span class="ftag" onclick="filterSector(this,'Aeroespacial')">Aeroespacial</span>
+  <span class="ftag" onclick="filterSector(this,'Nuclear')">Nuclear</span>
+  <span class="ftag" onclick="filterSector(this,'Agua')">Aguas</span>
+</div>
+
+<div class="tabs">
+  <button class="tb active" onclick="switchTab('search')" id="tab-search"><div class="td" style="background:var(--gold)"></div>Búsqueda General</button>
+  <button class="tb" onclick="switchTab('venezuela')" id="tab-venezuela"><div class="td" style="background:var(--vr)"></div>Venezuela</button>
+  <button class="tb" onclick="switchTab('gemini')" id="tab-gemini"><div class="td" style="background:#4285f4"></div>✦ Consultar con IA</button>
+  <button class="tb" onclick="switchTab('acerca')" id="tab-acerca"><div class="td" style="background:var(--text-light)"></div>Acerca de</button>
+</div>
+
+<div class="main">
+<div>
+  <div class="tc active" id="panel-search">
+    <div class="rh"><div class="rt" id="rt">Todas las normas ISO</div><div class="rc" id="rc"></div></div>
+    <div id="ra"></div>
+  </div>
+
+  <div class="tc" id="panel-venezuela">
+    <div style="background:#fff;border:1px solid var(--border);border-radius:13px;overflow:hidden;margin-bottom:1.1rem">
+      <div class="vb">
+        <div style="display:flex;flex-direction:column;width:48px;border-radius:4px;overflow:hidden;flex-shrink:0">
+          <div style="height:13px;background:var(--vr)"></div>
+          <div style="height:13px;background:var(--vy)"></div>
+          <div style="height:13px;background:var(--vb)"></div>
+        </div>
+        <div class="vbt"><h2>Venezuela y las Normas ISO</h2><p>Adopción nacional · Organismos · Marco normativo</p></div>
+      </div>
+      <div style="padding:1.25rem">
+        <div class="ig">
+          <div class="ic"><h4>Organismo Nacional</h4><p><strong>FONDONORMA</strong> — Fondo para la Normalización y Certificación de la Calidad. Adopta normas ISO como normas venezolanas bajo la denominación COVENIN-ISO.</p></div>
+          <div class="ic"><h4>Normas COVENIN-ISO</h4><p>Las normas ISO adoptadas en Venezuela se identifican como <strong>COVENIN-ISO</strong>, publicadas mediante resoluciones ministeriales y disponibles a través del catálogo de FONDONORMA.</p></div>
+          <div class="ic"><h4>Marco Legal Nacional</h4><p>La <strong>Ley del Sistema Venezolano para la Calidad (2002)</strong> regula la normalización, metrología, acreditación y certificación en el territorio nacional.</p></div>
+          <div class="ic"><h4>Acreditación (SVCAL)</h4><p>El <strong>SVCAL</strong> (Sistema Venezolano de Acreditación) regula y acredita los organismos de certificación, laboratorios e inspección que operan bajo normas ISO en Venezuela.</p></div>
+        </div>
+      </div>
+    </div>
+    <div id="vp"></div>
+  </div>
+
+  <div class="tc" id="panel-gemini">
+    <div class="gem-wrap">
+
+      <div class="free-badge">
+        <div class="icon">✦</div>
+        <p><strong>Gemini AI — Capa gratuita disponible para todos.</strong> Ingresa tu clave de API gratuita de Google AI Studio para hacer preguntas avanzadas sobre normas ISO, consultas personalizadas y análisis corporativos más allá de la base de datos incorporada. La clave se guarda solo en tu navegador.</p>
+      </div>
+
+      <div class="gem-config">
+        <div class="gem-config-head">
+          <div class="gem-logo">✦</div>
+          <div>
+            <h2>Conectar con Gemini</h2>
+            <p style="font-size:12px;color:rgba(255,255,255,.55);margin-top:2px">Modelo: gemini-2.0-flash · Gratuito con cuenta Google</p>
+          </div>
+        </div>
+        <div class="gem-body">
+          <div class="key-row">
+            <input type="password" class="key-input" id="gemKey" placeholder="Ingresa tu clave API de Google AI Studio (AIza…)"/>
+            <button class="btn-connect" onclick="connectGemini()">Conectar</button>
+          </div>
+          <div class="key-status" id="keyStatus"></div>
+          <div class="key-hint">
+            ⚠ <strong>Importante:</strong> Obtén tu clave <u>exclusivamente</u> desde <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:#4285f4;font-weight:500">aistudio.google.com/app/apikey</a> → botón <strong>"Create API key in new project"</strong>. <u>No uses</u> claves de Google Cloud Console — no incluyen capa gratuita. Sin tarjeta de crédito. Hasta <strong>1.500 consultas/día</strong> gratis.
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-box">
+        <div class="chat-head">
+          <h3>✦ Asistente ISO con Gemini</h3>
+          <span class="chat-status chat-off" id="chatStatus">Sin conectar</span>
+        </div>
+        <div class="chat-msgs" id="chatMsgs">
+          <div class="msg msg-sys">Conecta tu clave de Gemini para comenzar a hacer consultas sobre normas ISO, compliance, certificación y más.</div>
+        </div>
+        <div class="quick-q" id="quickQs">
+          <span class="qq" onclick="sendQuickQ(this)">¿Qué normas ISO aplican al sector petrolero venezolano?</span>
+          <span class="qq" onclick="sendQuickQ(this)">¿Cómo certificar ISO 9001 en Venezuela con FONDONORMA?</span>
+          <span class="qq" onclick="sendQuickQ(this)">¿Cuáles normas ISO son obligatorias para contratar con el Estado venezolano?</span>
+          <span class="qq" onclick="sendQuickQ(this)">¿Diferencia entre ISO 37001 e ISO 37301?</span>
+          <span class="qq" onclick="sendQuickQ(this)">¿Qué normas ISO aplican a bufetes de abogados?</span>
+          <span class="qq" onclick="sendQuickQ(this)">¿Normas ISO para la industria cacaotera venezolana?</span>
+        </div>
+        <div class="chat-input-row">
+          <textarea class="chat-input" id="chatInput" placeholder="Escribe tu consulta sobre normas ISO…" rows="1" onkeydown="handleKey(event)"></textarea>
+          <button class="btn-send" id="btnSend" onclick="sendMsg()" disabled>➤</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="tc" id="panel-acerca">
+    <div class="as">
+      <h2>Acerca de ISOpackapp</h2>
+      <p>ISOpackapp es una herramienta especializada de consulta sobre normas ISO internacionales, desarrollada para profesionales del derecho corporativo, empresas, consultores, organismos públicos y cualquier organización que requiera información estructurada sobre estándares de gestión, calidad y buenas prácticas.</p>
+      <p>La aplicación funciona completamente sin internet. Contiene una base de datos de más de 110 normas ISO organizadas por sector, con información de aplicación mundial y contexto específico para Venezuela (COVENIN-ISO, organismos reguladores y marco legal venezolano).</p>
+      <hr class="dv"/>
+      <h2 style="font-size:1rem;margin-bottom:.75rem">Cómo buscar</h2>
+      <ul>
+        <li>Por número: <em>9001</em>, <em>ISO 14001</em>, <em>27001</em></li>
+        <li>Por tema: <em>calidad</em>, <em>ambiental</em>, <em>seguridad alimentaria</em></li>
+        <li>Por sector: <em>petrolero</em>, <em>construcción</em>, <em>bancario</em>, <em>salud</em></li>
+        <li>Por organismo venezolano: <em>PDVSA</em>, <em>SUDEBAN</em>, <em>CONATEL</em>, <em>FONDONORMA</em></li>
+        <li>Por término técnico: <em>HACCP</em>, <em>SGSI</em>, <em>LCA</em>, <em>compliance</em></li>
+      </ul>
+      <hr class="dv"/>
+      <h2 style="font-size:1rem;margin-bottom:.75rem">Recomendaciones</h2>
+      <ul>
+        <li>Para certificación formal verificar siempre con <strong>iso.org</strong> y <strong>fondonorma.com.ve</strong></li>
+        <li>Las normas ISO se actualizan periódicamente; confirmar la edición vigente antes de citar en documentos legales o corporativos</li>
+        <li>Para trámites COVENIN-ISO consultar directamente el catálogo oficial de FONDONORMA</li>
+      </ul>
+      <hr class="dv"/>
+      <p style="font-size:12px;color:var(--text-light)">Información de carácter orientativo. Para certificación, cumplimiento legal o contratación pública, consulte las fuentes oficiales: ISO.org y FONDONORMA Venezuela.</p>
+    </div>
+  </div>
+</div>
+
+<aside class="sb">
+  <div class="sc">
+    <div class="sh"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg><h3>Accesos rápidos</h3></div>
+    <div class="sbody">
+      <div class="qt">
+        <span class="qtag" onclick="qs('9001')">ISO 9001</span>
+        <span class="qtag" onclick="qs('14001')">ISO 14001</span>
+        <span class="qtag" onclick="qs('45001')">ISO 45001</span>
+        <span class="qtag" onclick="qs('27001')">ISO 27001</span>
+        <span class="qtag" onclick="qs('22000')">ISO 22000</span>
+        <span class="qtag" onclick="qs('50001')">ISO 50001</span>
+        <span class="qtag" onclick="qs('31000')">ISO 31000</span>
+        <span class="qtag" onclick="qs('37001')">ISO 37001</span>
+        <span class="qtag" onclick="qs('17025')">ISO 17025</span>
+        <span class="qtag" onclick="qs('19011')">ISO 19011</span>
+        <span class="qtag" onclick="qs('calidad')">Calidad</span>
+        <span class="qtag" onclick="qs('ambiental')">Ambiental</span>
+        <span class="qtag" onclick="qs('seguridad')">Seguridad</span>
+        <span class="qtag" onclick="qs('alimentos')">Alimentos</span>
+        <span class="qtag" onclick="qs('petroleo')">Petróleo</span>
+        <span class="qtag" onclick="qs('construccion')">Construcción</span>
+        <span class="qtag" onclick="qs('laboratorio')">Laboratorio</span>
+        <span class="qtag" onclick="qs('riesgo')">Riesgo</span>
+        <span class="qtag" onclick="qs('compliance')">Compliance</span>
+        <span class="qtag" onclick="qs('turismo')">Turismo</span>
+        <span class="qtag" onclick="qs('naval')">Naval</span>
+        <span class="qtag" onclick="qs('aeroespacial')">Aeroespacial</span>
+        <span class="qtag" onclick="qs('nuclear')">Nuclear</span>
+        <span class="qtag" onclick="qs('agua residual')">Aguas</span>
+        <span class="qtag" onclick="qs('drones')">Drones</span>
+        <span class="qtag" onclick="qs('offshore')">Offshore</span>
+      </div>
+    </div>
+  </div>
+  <div class="sc">
+    <div class="sh" style="background:var(--vb)">
+      <div style="display:flex;gap:2px"><div style="width:4px;height:18px;border-radius:2px;background:var(--vr)"></div><div style="width:4px;height:18px;border-radius:2px;background:var(--vy)"></div><div style="width:4px;height:18px;border-radius:2px;background:rgba(255,255,255,.7)"></div></div>
+      <h3>Top COVENIN-ISO</h3>
+    </div>
+    <div class="sbody">
+      <div class="vni" onclick="qs('9001')"><div class="vnn">COVENIN-ISO 9001</div><div class="vnm">Gestión de la Calidad</div></div>
+      <div class="vni" onclick="qs('14001')"><div class="vnn">COVENIN-ISO 14001</div><div class="vnm">Gestión Ambiental</div></div>
+      <div class="vni" onclick="qs('45001')"><div class="vnn">COVENIN-ISO 45001</div><div class="vnm">Seguridad y Salud Laboral</div></div>
+      <div class="vni" onclick="qs('27001')"><div class="vnn">COVENIN-ISO 27001</div><div class="vnm">Seguridad de la Información</div></div>
+      <div class="vni" onclick="qs('22000')"><div class="vnn">COVENIN-ISO 22000</div><div class="vnm">Inocuidad Alimentaria</div></div>
+      <div class="vni" onclick="qs('17025')"><div class="vnn">COVENIN-ISO 17025</div><div class="vnm">Laboratorios de Ensayo</div></div>
+      <div class="vni" onclick="qs('13485')"><div class="vnn">COVENIN-ISO 13485</div><div class="vnm">Dispositivos Médicos</div></div>
+      <div class="vni" onclick="qs('37001')"><div class="vnn">COVENIN-ISO 37001</div><div class="vnm">Antisoborno</div></div>
+      <div class="vni" onclick="qs('50001')"><div class="vnn">COVENIN-ISO 50001</div><div class="vnm">Gestión de Energía</div></div>
+      <div class="vni" onclick="qs('31000')"><div class="vnn">COVENIN-ISO 31000</div><div class="vnm">Gestión del Riesgo</div></div>
+      <div class="vni" onclick="qs('naval')"><div class="vnn">COVENIN-ISO Naval</div><div class="vnm">Buques y Tecnología Marina</div></div>
+      <div class="vni" onclick="qs('nuclear')"><div class="vnn">COVENIN-ISO Nuclear</div><div class="vnm">Protección Radiológica</div></div>
+      <div class="vni" onclick="qs('agua residual')"><div class="vnn">COVENIN-ISO Agua</div><div class="vnm">Calidad y Gestión del Agua</div></div>
+    </div>
+  </div>
+  <div style="background:var(--gold-bg);border:1px solid var(--border-gold);border-radius:13px;padding:.9rem 1.1rem">
+    <div style="font-size:10.5px;font-weight:500;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px">Fuentes oficiales</div>
+    <p style="font-size:13px;color:var(--text-mid);line-height:1.55">Para certificación formal consulte <strong>iso.org</strong> y <strong>fondonorma.com.ve</strong></p>
+  </div>
+</aside>
+</div>
+
+<footer>
+  <div class="f1">© 2026 Todos los derechos reservados — María Alejandra Lovera Valero</div>
+  <div class="f2">Abogada Corporativa · Valencia, Carabobo, Venezuela · ISOpackapp</div>
+</footer>
+
+<script>
+// ─── BASE DE DATOS ISO ────────────────────────────────────────────────────────
+// Formato: {n:número, f:fecha, nm:nombre, s:sector(es), c:casos, p:países, v:{a:aplica,co:covenin,d:detalle}}
+// Tags adicionales para búsqueda semántica en campo 'k' (keywords)
+const DB = [
+// ── GESTIÓN DE CALIDAD ──
+{n:"ISO 9000:2015",f:"1987 · Rev. 2015",nm:"Sistemas de Gestión de la Calidad — Fundamentos y Vocabulario",s:"Gestión · Calidad",k:"vocabulario conceptos términos principios calidad sgc",c:"Norma de referencia que establece los fundamentos y el vocabulario empleado en toda la familia ISO 9000. Base conceptual para implementar, certificar o auditar cualquier sistema de gestión de la calidad. Aplicable a toda organización que utilice la norma ISO 9001.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","Alemania","Francia","China","Japón","India","Australia","EE.UU.","Chile","Perú"],v:{a:true,co:"COVENIN-ISO 9000:2015",d:"Adoptada por FONDONORMA como vocabulario base del sistema de calidad venezolano. Referencia obligatoria en cualquier proceso de certificación ISO 9001 ante organismos acreditados por SVCAL."}},
+{n:"ISO 9001:2015",f:"1987 · Rev. 2015",nm:"Sistemas de Gestión de la Calidad — Requisitos",s:"Gestión · Calidad",k:"sgc sistema gestión calidad satisfacción cliente mejora continua procesos licitaciones homologación proveedores",c:"Aplicable a cualquier organización sin importar tamaño, sector ni naturaleza. Establece los requisitos para un SGC orientado a la satisfacción del cliente y la mejora continua basada en riesgos. Exigida en contrataciones públicas, licitaciones internacionales y homologación de proveedores.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","EE.UU.","China","Alemania","Francia","Japón","Italia","Chile","Perú","Ecuador","Reino Unido","Canadá","Australia","India","Sudáfrica"],v:{a:true,co:"COVENIN-ISO 9001:2015",d:"Adoptada por FONDONORMA. Aplicada en industrias, servicios, sector público y empresas del Estado venezolano (PDVSA, CANTV). Requisito frecuente en licitaciones gubernamentales y contratos con el Estado venezolano."}},
+{n:"ISO 9004:2018",f:"1987 · Rev. 2018",nm:"Gestión de la Calidad — Calidad de una Organización — Orientación para lograr el éxito sostenido",s:"Gestión · Calidad",k:"excelencia éxito sostenido madurez organizacional desempeño",c:"Norma de orientación (no certificable) que complementa ISO 9001, proveyendo directrices para el éxito organizacional sostenido a largo plazo. Aplicable a organizaciones maduras que buscan ir más allá de la certificación hacia la excelencia.",p:["Venezuela","Colombia","México","España","Alemania","Japón","China","Francia","Chile","Brasil","Argentina","India","Australia","Reino Unido","Italia"],v:{a:true,co:"COVENIN-ISO 9004:2018",d:"Adoptada por FONDONORMA como complemento a la ISO 9001. Utilizada por grandes corporaciones venezolanas y empresas del Estado que aplican modelos de excelencia y madurez organizacional."}},
+{n:"ISO 19011:2018",f:"2002 · Rev. 2018",nm:"Directrices para la Auditoría de los Sistemas de Gestión",s:"Gestión · Auditoría · Calidad",k:"auditoría auditores auditores internos auditoría interna externa tercera parte programa",c:"Proporciona directrices para la auditoría de cualquier sistema de gestión (calidad, ambiental, seguridad, energía, etc.). Aplicable a auditores internos, auditores de segunda y tercera parte, y consultores. Esencial para empresas certificadas que realizan auditorías periódicas.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","Alemania","China","Japón","Francia","Chile","Perú","India","Australia","EE.UU."],v:{a:true,co:"COVENIN-ISO 19011:2018",d:"Adoptada por FONDONORMA. Referencia obligatoria para los auditores de organismos de certificación acreditados por el SVCAL y para los departamentos de auditoría interna de empresas venezolanas certificadas."}},
+{n:"ISO 10002:2018",f:"2004 · Rev. 2018",nm:"Gestión de la Calidad — Satisfacción del Cliente — Directrices para el Tratamiento de las Quejas",s:"Gestión · Calidad · Atención al Cliente",k:"quejas reclamaciones clientes usuarios satisfacción atención servicio consumidor",c:"Establece un proceso eficaz para gestionar quejas y reclamaciones de clientes. Especialmente útil en entidades financieras, telecomunicaciones, comercio minorista y servicios de salud. Complementa y puede integrarse con ISO 9001.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","EE.UU.","Reino Unido","Australia","Alemania","China","Japón","Chile","Perú","India","Francia","Singapur"],v:{a:true,co:"COVENIN-ISO 10002:2018",d:"Adoptada por FONDONORMA. Referenciada por la SUNDDE en los marcos de protección al consumidor venezolano. Aplicada en entidades bancarias (SUDEBAN) y telecomunicaciones (CONATEL)."}},
+{n:"ISO 10004:2018",f:"2012 · Rev. 2018",nm:"Gestión de la Calidad — Satisfacción del Cliente — Directrices para el Seguimiento y la Medición",s:"Gestión · Calidad · Atención al Cliente",k:"medición seguimiento encuestas satisfacción cliente indicadores NPS",c:"Proporciona directrices para establecer procesos eficaces de seguimiento y medición de la satisfacción del cliente. Complementa ISO 9001 y es referencia para encuestas de satisfacción, indicadores de lealtad y análisis de expectativas.",p:["Venezuela","Colombia","México","Brasil","España","Alemania","Francia","Chile","Argentina","India","China","EE.UU.","Australia","Perú","Singapur"],v:{a:true,co:"COVENIN-ISO 10004:2018",d:"Adoptada por FONDONORMA. Utilizada por empresas venezolanas de telecomunicaciones, banca y servicios públicos en sus programas de medición de experiencia del cliente."}},
+{n:"ISO 10015:2019",f:"1999 · Rev. 2019",nm:"Gestión de la Calidad — Directrices para la Gestión de la Competencia y el Desarrollo de las Personas",s:"Gestión · Calidad · Recursos Humanos",k:"formación capacitación entrenamiento competencias desarrollo personas talento humano",c:"Orientación para la planificación, implementación y evaluación de programas de formación y desarrollo de competencias en el contexto de un SGC. Aplicable a departamentos de recursos humanos y organizaciones de formación.",p:["Venezuela","Colombia","México","Argentina","Brasil","España","Alemania","China","Francia","Chile","India","Australia","Perú","EE.UU.","Ecuador"],v:{a:true,co:"COVENIN-ISO 10015:2019",d:"Adoptada por FONDONORMA. Complementaria a la LOTTT venezolana en materia de formación y capacitación. Referenciada por el INCES (Instituto Nacional de Capacitación y Educación Socialista)."}},
+// ── GESTIÓN AMBIENTAL ──
+{n:"ISO 14001:2015",f:"1996 · Rev. 2015",nm:"Sistemas de Gestión Ambiental — Requisitos con Orientación para su Uso",s:"Gestión · Ambiental",k:"sga sistema ambiental impacto ecológico residuos emisiones contaminación verde sostenible",c:"Aplicable a organizaciones que gestionan sus responsabilidades ambientales de forma sistemática. Industrias con alto impacto ambiental (minería, petroquímica, manufactura, construcción), servicios públicos y empresas que buscan cumplimiento legal ambiental.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","Alemania","China","EE.UU.","Francia","Chile","Perú","Bolivia","Uruguay","Ecuador","Japón","India","Australia","Reino Unido","Suecia"],v:{a:true,co:"COVENIN-ISO 14001:2015",d:"Adoptada por FONDONORMA. Obligatoria de referencia en el sector petrolero y minero, ante el Ministerio del Poder Popular para el Ecosocialismo. Complementa la Ley Orgánica del Ambiente venezolana."}},
+{n:"ISO 14004:2016",f:"1996 · Rev. 2016",nm:"Sistemas de Gestión Ambiental — Orientación General para la Implementación",s:"Gestión · Ambiental",k:"implementación SGA guía orientación ambiental",c:"Norma de orientación (no certificable) que complementa ISO 14001, proporcionando directrices detalladas para implementar, mantener y mejorar un sistema de gestión ambiental. Especialmente útil en organizaciones que implementan por primera vez un SGA.",p:["Venezuela","Colombia","México","Brasil","España","Alemania","Chile","Argentina","Francia","Perú","China","India","Australia","EE.UU.","Ecuador"],v:{a:true,co:"COVENIN-ISO 14004:2016",d:"Adoptada por FONDONORMA como guía de implementación del SGA en Venezuela. Utilizada por PDVSA y sus filiales como orientación técnica ambiental complementaria."}},
+{n:"ISO 14031:2021",f:"1999 · Rev. 2021",nm:"Gestión Ambiental — Evaluación del Desempeño Ambiental — Directrices",s:"Gestión · Ambiental",k:"indicadores desempeño ambiental evaluación EPE monitoreo",c:"Directrices para diseñar y utilizar la evaluación del desempeño ambiental (EPE) de una organización. Proporciona marcos para seleccionar indicadores ambientales relevantes, recopilar datos y comunicar resultados.",p:["Venezuela","Colombia","Brasil","Argentina","México","España","Alemania","Francia","Chile","China","India","Perú","Australia","EE.UU.","Reino Unido"],v:{a:true,co:"COVENIN-ISO 14031:2021",d:"Adoptada por FONDONORMA. Utilizada por empresas venezolanas con obligaciones de reporte ambiental ante el MPPEA y por empresas con compromisos de sostenibilidad corporativa."}},
+{n:"ISO 14040:2006",f:"1997 · Rev. 2006",nm:"Gestión Ambiental — Análisis del Ciclo de Vida (ACV) — Principios y Marco de Referencia",s:"Gestión · Ambiental",k:"ciclo de vida LCA ACV huella ambiental producto análisis ciclo",c:"Establece los principios y el marco de referencia para el análisis del ciclo de vida (ACV/LCA) de productos y servicios. Aplicada en industrias que evalúan el impacto ambiental desde la extracción de materias primas hasta la disposición final.",p:["Venezuela","Alemania","Francia","Suecia","Países Bajos","EE.UU.","Japón","Reino Unido","Australia","España","Brasil","México","Colombia","Chile","Suiza"],v:{a:true,co:"COVENIN-ISO 14040:2006",d:"Adoptada por FONDONORMA. Aplicada en Venezuela en la industria petroquímica, manufactura y en proyectos de inversión con evaluación de impacto ambiental para el MPPEA."}},
+{n:"ISO 14044:2006",f:"1997 · Rev. 2006",nm:"Gestión Ambiental — Análisis del Ciclo de Vida — Requisitos y Directrices",s:"Gestión · Ambiental",k:"ciclo de vida LCA ACV inventario impacto requisitos",c:"Especifica los requisitos y proporciona directrices para el análisis del ciclo de vida (ACV), incluyendo la definición de objetivos, el inventario del ciclo de vida y la evaluación del impacto ambiental. Complementa ISO 14040.",p:["Venezuela","Alemania","Francia","Suecia","EE.UU.","Japón","Reino Unido","Australia","España","Brasil","México","Colombia","Chile","Suiza","China"],v:{a:true,co:"COVENIN-ISO 14044:2006",d:"Adoptada por FONDONORMA. Aplicada por consultores ambientales y empresas venezolanas en estudios de ciclo de vida requeridos en Estudios de Impacto Ambiental y Sociocultural (EIAS) ante el MPPEA."}},
+{n:"ISO 14064-1:2018",f:"2006 · Rev. 2018",nm:"Gases de Efecto Invernadero — Parte 1: Cuantificación e Informe de las Emisiones y Reducciones de GEI a Nivel de la Organización",s:"Ambiental · Cambio Climático",k:"GEI gases efecto invernadero carbono huella carbono CO2 emisiones clima",c:"Establece principios y requisitos para la cuantificación y el informe de las emisiones y reducciones de gases de efecto invernadero (GEI) de una organización. Aplicada en empresas que reportan su huella de carbono corporativa.",p:["Venezuela","Colombia","Brasil","México","Argentina","España","Alemania","Francia","Reino Unido","EE.UU.","China","Japón","Australia","Chile","Suecia","Noruega"],v:{a:true,co:"COVENIN-ISO 14064-1:2018",d:"Adoptada por FONDONORMA. Aplicable en Venezuela para empresas del sector petrolero, eléctrico e industrial con compromisos de reporte de emisiones. Complementaria a los compromisos climáticos venezolanos en el marco del Acuerdo de París."}},
+{n:"ISO 14067:2018",f:"2013 · Rev. 2018",nm:"Gases de Efecto Invernadero — Huella de Carbono de Productos — Requisitos y Directrices para la Cuantificación",s:"Ambiental · Cambio Climático",k:"huella carbono producto PCF CO2 emisiones GEI etiquetado",c:"Establece los principios, requisitos y directrices para la cuantificación y comunicación de la huella de carbono de un producto (PCF). Aplicada en industrias alimentaria, textil, construcción, manufactura y servicios que comunican el impacto climático de sus productos.",p:["Venezuela","Alemania","Francia","EE.UU.","Japón","Reino Unido","Suecia","Noruega","Australia","España","Brasil","Colombia","Chile","México","China"],v:{a:true,co:"COVENIN-ISO 14067:2018",d:"Adoptada por FONDONORMA. Relevante para exportadores venezolanos que deben cumplir requisitos de huella de carbono en mercados europeos y norteamericanos, especialmente en los sectores agroalimentario y petroquímico."}},
+{n:"ISO 46001:2019",f:"2019",nm:"Sistemas de Gestión de la Eficiencia del Agua — Requisitos con Orientación para su Uso",s:"Ambiental · Recursos Hídricos",k:"agua eficiencia hídrica gestión agua recursos hídricos consumo",c:"Aplicable a organizaciones de cualquier sector que consuman agua en sus procesos: industria, agricultura, servicios municipales, hoteles, hospitales. Permite reducir el consumo hídrico y mejorar la gestión de este recurso crítico.",p:["Venezuela","Colombia","Brasil","México","España","Australia","India","Sudáfrica","Chile","Perú","EE.UU.","Alemania","Francia","Marruecos","Turquía"],v:{a:true,co:"COVENIN-ISO 46001:2019",d:"Adoptada por FONDONORMA. De alta relevancia en Venezuela dado el contexto hídrico del país. Aplicable en industrias extractivas, agroindustria y servicios públicos bajo supervisión del INAMEH y la ANA (Autoridad Nacional del Agua) venezolana."}},
+// ── SEGURIDAD Y SALUD ──
+{n:"ISO 45001:2018",f:"2018 (reemplaza OHSAS 18001)",nm:"Sistemas de Gestión de la Seguridad y Salud en el Trabajo — Requisitos",s:"Gestión · Seguridad · Salud Laboral",k:"SST salud seguridad trabajo SSST LOPCYMAT INPSASEL accidentes laborales prevención riesgos OHSAS",c:"Para organizaciones que buscan prevenir lesiones y enfermedades laborales. Especialmente relevante en construcción, minería, manufactura y transporte. Sustituye globalmente a OHSAS 18001.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","EE.UU.","Reino Unido","China","Alemania","Chile","Perú","Ecuador","Japón","Australia","Canadá","Francia","India","Sudáfrica","Polonia"],v:{a:true,co:"COVENIN-ISO 45001:2018",d:"Adoptada por FONDONORMA. Complementa la LOPCYMAT y las normativas del INPSASEL. Exigida en empresas con convenios con PDVSA y sectores industriales regulados por el Estado venezolano."}},
+{n:"ISO 45003:2021",f:"2021",nm:"Gestión de la Seguridad y Salud en el Trabajo — Salud Psicológica y Seguridad en el Trabajo — Directrices para la Gestión de los Riesgos Psicosociales",s:"Seguridad · Salud Laboral",k:"riesgos psicosociales salud mental estrés burnout bienestar trabajadores acoso laboral",c:"Primera norma internacional para gestionar los riesgos psicosociales en el trabajo. Aplicable en cualquier organización que busque abordar el estrés laboral, el agotamiento, el acoso y el bienestar psicológico de sus empleados. Complementa ISO 45001.",p:["Venezuela","Colombia","España","Argentina","México","Brasil","Reino Unido","Australia","Alemania","Francia","Chile","Perú","Canadá","EE.UU.","India"],v:{a:true,co:"COVENIN-ISO 45003:2021",d:"Adoptada por FONDONORMA. Relevante en Venezuela para empresas con programas de bienestar laboral y en el marco de las obligaciones del empleador ante el INPSASEL respecto a enfermedades ocupacionales de origen psicosocial."}},
+// ── INFORMACIÓN, TI Y CIBERSEGURIDAD ──
+{n:"ISO/IEC 27001:2022",f:"2005 · Rev. 2022",nm:"Seguridad de la Información, Ciberseguridad y Protección de la Privacidad — SGSI — Requisitos",s:"Tecnología · Seguridad · TI",k:"SGSI ciberseguridad información datos privacidad hackers ciberataques banca telecomunicaciones CONATEL SUDEBAN",c:"Para organizaciones que gestionan activos de información sensibles. Banca, telecomunicaciones, gobierno digital, servicios en la nube. Establece el marco para proteger confidencialidad, integridad y disponibilidad de la información.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","Japón","Reino Unido","Alemania","EE.UU.","India","China","Francia","Australia","Singapur","Chile","Perú","Ecuador","Suiza","Países Bajos"],v:{a:true,co:"COVENIN-ISO/IEC 27001:2022",d:"Adoptada por FONDONORMA. Relevante para telecomunicaciones (CONATEL), banca (SUDEBAN), gobierno electrónico y manejo de datos personales bajo el Decreto con Fuerza de Ley sobre Mensajes de Datos y Firmas Electrónicas."}},
+{n:"ISO/IEC 27002:2022",f:"2005 · Rev. 2022",nm:"Seguridad de la Información — Controles de Seguridad de la Información",s:"Tecnología · Seguridad · TI",k:"controles seguridad información ciberseguridad SGSI implementación medidas protección",c:"Catálogo de controles de seguridad de la información que complementa ISO 27001. Proporciona directrices de referencia para seleccionar e implementar los 93 controles de seguridad organizados por temáticas. No es certificable de forma independiente.",p:["Venezuela","Colombia","México","Argentina","Brasil","España","Alemania","EE.UU.","Japón","Reino Unido","India","Francia","Australia","Singapur","Chile"],v:{a:true,co:"COVENIN-ISO/IEC 27002:2022",d:"Adoptada por FONDONORMA. Guía de implementación de controles para empresas venezolanas certificadas o en proceso de certificación ISO 27001. Referencia para los requisitos de ciberseguridad de SUDEBAN."}},
+{n:"ISO/IEC 27005:2022",f:"2005 · Rev. 2022",nm:"Orientación sobre la Gestión de Riesgos de Seguridad de la Información",s:"Tecnología · Seguridad · TI",k:"riesgos seguridad información ciberseguridad análisis riesgos vulnerabilidades amenazas",c:"Directrices para gestionar los riesgos de seguridad de la información en el contexto de ISO 27001. Proporciona un marco estructurado para identificar, analizar, evaluar y tratar los riesgos de seguridad de la información.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","Alemania","EE.UU.","Japón","Reino Unido","Francia","Australia","Singapur","Chile","India"],v:{a:true,co:"COVENIN-ISO/IEC 27005:2022",d:"Adoptada por FONDONORMA. Utilizada por equipos de seguridad informática en Venezuela, especialmente en el sector bancario (SUDEBAN) y empresas de infraestructura crítica."}},
+{n:"ISO/IEC 38500:2015",f:"2008 · Rev. 2015",nm:"Tecnología de la Información — Gobierno de las TI para la Organización",s:"Tecnología · Gobernanza · TI",k:"gobierno TI gobernanza tecnología información directivos alta dirección IT governance",c:"Marco de principios para que los directivos de una organización gobiernen de forma efectiva el uso de las TI. Aplicable a organizaciones de cualquier tipo y tamaño que deseen asegurar que las TI apoyan los objetivos estratégicos del negocio.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","Australia","Japón","Singapur","Reino Unido","EE.UU.","Alemania","Francia","Chile","India"],v:{a:true,co:"COVENIN-ISO/IEC 38500:2015",d:"Adoptada por FONDONORMA. Referencia para juntas directivas y alta gerencia de empresas venezolanas, organismos públicos y empresas del Estado que deben gobernar sus inversiones y riesgos tecnológicos."}},
+{n:"ISO/IEC 20000-1:2018",f:"2005 · Rev. 2018",nm:"Tecnología de la Información — Gestión de Servicios — Parte 1: Requisitos del Sistema de Gestión de Servicios",s:"Tecnología · TI · Gestión de Servicios",k:"ITSM gestión servicios TI outsourcing centros datos software nube cloud ITIL",c:"Para organizaciones que proveen servicios de TI: outsourcing, centros de datos, nubes, desarrollo de software, soporte técnico. Establece requisitos para planificar, implementar, operar y mejorar un Sistema de Gestión de Servicios.",p:["Venezuela","Colombia","México","Argentina","Brasil","España","Japón","China","India","EE.UU.","Alemania","Australia","Reino Unido","Singapur","Chile","Perú","Francia","Países Bajos"],v:{a:true,co:"COVENIN-ISO/IEC 20000-1:2018",d:"Adoptada por FONDONORMA. Aplicada por empresas tecnológicas venezolanas y proveedores del Estado. Complementaria a los Decretos de Gobierno Electrónico venezolano."}},
+{n:"ISO/IEC 25010:2023",f:"2011 · Rev. 2023",nm:"Ingeniería de Sistemas y Software — Modelos de Calidad del Sistema y del Software",s:"Tecnología · TI · Software",k:"calidad software sistemas SQuaRE funcionalidad usabilidad confiabilidad rendimiento mantenibilidad",c:"Define modelos de calidad para sistemas y productos de software, especificando características de calidad como funcionalidad, confiabilidad, usabilidad, eficiencia, mantenibilidad y portabilidad. Referencia para desarrollo, compra y evaluación de software.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","EE.UU.","Japón","Alemania","Francia","India","China","Australia","Reino Unido","Singapur"],v:{a:true,co:"COVENIN-ISO/IEC 25010:2023",d:"Adoptada por FONDONORMA. Aplicable en Venezuela para evaluación y adquisición de software en organismos públicos, empresas del Estado y organizaciones privadas que desarrollan o contratan soluciones tecnológicas."}},
+// ── SEGURIDAD ALIMENTARIA ──
+{n:"ISO 22000:2018",f:"2005 · Rev. 2018",nm:"Sistemas de Gestión de la Inocuidad de los Alimentos — Requisitos para Cualquier Organización en la Cadena Alimentaria",s:"Alimentos · Inocuidad · Gestión",k:"HACCP inocuidad alimentos cadena alimentaria SENCAMER INN seguridad alimentaria industria láctea cárnica bebidas",c:"Aplicable a toda la cadena alimentaria: productores, procesadores, distribuidores, restaurantes y proveedores. Integra HACCP (Análisis de Peligros y Puntos Críticos de Control) con gestión sistémica.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","Italia","Francia","Alemania","China","EE.UU.","Chile","Perú","Ecuador","Bolivia","India","Australia","Japón","Marruecos","Turquía"],v:{a:true,co:"COVENIN-ISO 22000:2018",d:"Adoptada por FONDONORMA. Alta relevancia para la industria agroalimentaria venezolana supervisada por SENCAMER e INN. Aplicada en empresas exportadoras, industria láctea, cárnica y de bebidas."}},
+{n:"ISO 22005:2007",f:"2007",nm:"Trazabilidad en la Cadena de Alimentación y Piensos — Principios Generales y Requisitos Básicos para el Diseño e Implementación del Sistema",s:"Alimentos · Inocuidad",k:"trazabilidad rastreo alimentos cadena suministro alimentaria lote seguimiento",c:"Establece los principios y requisitos para el diseño e implementación de un sistema de trazabilidad en la cadena alimentaria. Aplicable a productores agrícolas, procesadores, distribuidores y minoristas que requieren rastrear el origen y recorrido de alimentos.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","Francia","Italia","Alemania","EE.UU.","Australia","Chile","Perú","Ecuador","Japón","China","India"],v:{a:true,co:"COVENIN-ISO 22005:2007",d:"Adoptada por FONDONORMA. Aplicada en Venezuela en empresas agroalimentarias exportadoras que deben garantizar la trazabilidad ante autoridades sanitarias (MPPS) y requisitos de mercados internacionales."}},
+{n:"ISO/TS 22002-1:2009",f:"2009",nm:"Programas Prerrequisito sobre Inocuidad Alimentaria — Parte 1: Fabricación de Alimentos",s:"Alimentos · Inocuidad",k:"PRP prerrequisitos BPM buenas prácticas manufactura fabricación alimentos higiene",c:"Especifica los requisitos para establecer, implementar y mantener los programas de prerrequisitos (PRP) en la fabricación de alimentos, como parte de un sistema de gestión de inocuidad ISO 22000. Complementa las Buenas Prácticas de Manufactura (BPM).",p:["Venezuela","Colombia","México","Argentina","Brasil","España","EE.UU.","Francia","Alemania","Italia","Japón","Chile","Australia","Perú","China"],v:{a:true,co:"COVENIN-ISO/TS 22002-1:2009",d:"Adoptada por FONDONORMA. Referencia técnica para fabricantes venezolanos de alimentos que implementan ISO 22000 y requieren cumplir con los programas prerrequisito exigidos por el SENCAMER."}},
+{n:"ISO 22483:2020",f:"2020",nm:"Turismo y Servicios Conexos — Hoteles — Requisitos para la Prestación del Servicio",s:"Turismo · Alimentos · Hospitalidad",k:"hoteles hotelería turismo hospedaje servicio alojamiento restaurante",c:"Establece los requisitos para la prestación del servicio en hoteles, cubriendo infraestructura, servicios de alojamiento, restauración, seguridad y recursos humanos. Aplicable a hoteles de cualquier categoría y tamaño.",p:["Venezuela","Colombia","México","España","Brasil","Argentina","Francia","Italia","EE.UU.","China","India","Chile","Perú","Ecuador","Marruecos","Turquía"],v:{a:true,co:"COVENIN-ISO 22483:2020",d:"Adoptada por FONDONORMA. Relevante para el sector hotelero venezolano supervisado por el INATUR (Instituto Nacional de Turismo). Aplicable en hoteles, posadas y establecimientos de alojamiento que buscan certificar su calidad de servicio."}},
+// ── SALUD Y DISPOSITIVOS MÉDICOS ──
+{n:"ISO 13485:2016",f:"1996 · Rev. 2016",nm:"Productos Sanitarios — Sistemas de Gestión de la Calidad — Requisitos para Fines Reglamentarios",s:"Salud · Dispositivos Médicos",k:"dispositivos médicos productos sanitarios INHRR MPPS salud equipo médico hospital",c:"Para organizaciones que diseñan, producen, instalan y dan servicio a dispositivos médicos. Requerida por autoridades regulatorias de salud para la certificación y comercialización de productos sanitarios.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","EE.UU.","Alemania","Japón","Francia","China","Canadá","Australia","Reino Unido","Italia","Suecia","Suiza","India","Corea del Sur"],v:{a:true,co:"COVENIN-ISO 13485:2016",d:"Adoptada por FONDONORMA. Exigida por el INHRR y el MPPS para comercialización y registro de dispositivos médicos en Venezuela. Relevante para importadores y distribuidores del sector salud."}},
+{n:"ISO 14971:2019",f:"2000 · Rev. 2019",nm:"Dispositivos Médicos — Aplicación de la Gestión de Riesgos a los Dispositivos Médicos",s:"Salud · Dispositivos Médicos · Riesgos",k:"riesgos dispositivos médicos gestión riesgo seguridad paciente equipo médico",c:"Establece el proceso de gestión de riesgos para dispositivos médicos a lo largo de su ciclo de vida, desde el diseño hasta la post-comercialización. Aplicable a fabricantes, importadores y distribuidores de dispositivos médicos.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","EE.UU.","Alemania","Japón","Francia","China","Australia","Reino Unido","Suiza","Corea del Sur","India"],v:{a:true,co:"COVENIN-ISO 14971:2019",d:"Adoptada por FONDONORMA. Requisito para el registro y comercialización de dispositivos médicos en Venezuela ante el INHRR, complementaria a ISO 13485."}},
+{n:"ISO 15189:2022",f:"2003 · Rev. 2022",nm:"Laboratorios Médicos — Requisitos para la Calidad y la Competencia",s:"Salud · Laboratorio · Metrología",k:"laboratorio médico clínico análisis clínicos acreditación diagnóstico INHRR IVSS",c:"Establece los requisitos específicos de calidad y competencia para los laboratorios médicos (clínicos, patológicos, microbiológicos, etc.). Base para la acreditación de laboratorios de diagnóstico médico.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","EE.UU.","Alemania","Francia","Australia","Reino Unido","Japón","India","China","Chile","Perú","Suiza"],v:{a:true,co:"COVENIN-ISO 15189:2022",d:"Adoptada por FONDONORMA. Aplicada por laboratorios del INHRR, IVSS y laboratorios clínicos privados venezolanos que buscan acreditación ante el SVCAL. Referencia para diagnóstico de calidad garantizada."}},
+{n:"ISO 22870:2016",f:"2006 · Rev. 2016",nm:"Análisis en el Lugar de Atención al Paciente (POCT) — Requisitos de Calidad y Competencia",s:"Salud · Laboratorio",k:"POCT análisis cabecera cama paciente diagnóstico rápido urgencias glucómetro",c:"Establece requisitos de calidad para el análisis clínico realizado fuera del laboratorio central, en el lugar de atención al paciente (salas de urgencias, UCI, consultorios). Complementa ISO 15189.",p:["Venezuela","Colombia","México","Brasil","España","EE.UU.","Alemania","Francia","Reino Unido","Australia","Japón","India","Chile","Suiza","Singapur"],v:{a:true,co:"COVENIN-ISO 22870:2016",d:"Adoptada por FONDONORMA. Aplicable en hospitales venezolanos públicos y privados con servicios de urgencias y UCI que realizan diagnósticos en el punto de atención."}},
+{n:"ISO 7101:2023",f:"2023",nm:"Gestión de la Calidad de las Organizaciones de Salud — Sistemas de Gestión para la Calidad en las Organizaciones de Salud — Requisitos",s:"Salud · Gestión · Calidad",k:"gestión calidad salud hospital clínica atención médica calidad sanitaria",c:"Norma específica para la gestión de la calidad en organizaciones de salud (hospitales, clínicas, centros de atención). Establece requisitos adaptados al sector sanitario, complementando o sustituyendo a ISO 9001 en este contexto.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","EE.UU.","Alemania","Francia","Reino Unido","Australia","Japón","India","Chile","Singapur"],v:{a:true,co:"COVENIN-ISO 7101:2023",d:"Adoptada por FONDONORMA. De creciente aplicación en hospitales y clínicas privadas venezolanas que buscan certificar sus sistemas de calidad asistencial bajo el marco regulatorio del MPPS."}},
+// ── PETRÓLEO, GAS Y MINERÍA ──
+{n:"ISO 14224:2016",f:"1999 · Rev. 2016",nm:"Industrias del Petróleo, Petroquímica y Gas Natural — Recopilación e Intercambio de Datos de Confiabilidad y Mantenimiento para Equipos",s:"Petróleo · Gas · Minería",k:"PDVSA petrolero petroquímica mantenimiento confiabilidad equipos datos fallas registros",c:"Establece los requisitos para la recopilación e intercambio de datos de confiabilidad y mantenimiento de equipos en las industrias del petróleo, petroquímica y gas natural. Usada para benchmarking de mantenimiento y análisis de confiabilidad.",p:["Venezuela","Arabia Saudita","Noruega","EE.UU.","Reino Unido","Países Bajos","Brasil","Colombia","Australia","Nigeria","Angola","Argelia","México","Rusia","China"],v:{a:true,co:"COVENIN-ISO 14224:2016",d:"Adoptada por FONDONORMA. De aplicación directa en PDVSA y sus filiales para gestión de confiabilidad, sistemas CMMS y análisis de modos de falla en equipos de producción e instalaciones petroleras venezolanas."}},
+{n:"ISO 20815:2008",f:"2008",nm:"Industrias del Petróleo, Petroquímica y Gas Natural — Gestión de la Continuidad de la Producción y Aseguramiento de la Confiabilidad",s:"Petróleo · Gas · Minería",k:"PDVSA producción aseguramiento RAM confiabilidad disponibilidad mantenibilidad petróleo",c:"Proporciona el marco para el aseguramiento de la confiabilidad, disponibilidad y mantenibilidad (RAM) durante el ciclo de vida de instalaciones y sistemas en la industria petrolera y de gas, desde el diseño hasta la operación.",p:["Venezuela","Noruega","Arabia Saudita","EE.UU.","Reino Unido","Países Bajos","Brasil","Australia","Nigeria","Colombia","Angola","México","Rusia","China","Argelia"],v:{a:true,co:"COVENIN-ISO 20815:2008",d:"Adoptada por FONDONORMA. Aplicada directamente por PDVSA en la gestión de proyectos de desarrollo de yacimientos, diseño de facilidades de producción y planes de aseguramiento de confiabilidad en campos petroleros venezolanos."}},
+{n:"ISO 15156-1:2020",f:"2001 · Rev. 2020",nm:"Industrias del Petróleo, Petroquímica y Gas Natural — Materiales para su uso en Ambientes que Contienen H2S en la Producción de Petróleo y Gas",s:"Petróleo · Gas · Materiales",k:"H2S ácido sulfhídrico petróleo corrosión materiales SSC agrietamiento NACE PDVSA",c:"Especifica los requisitos para la selección de materiales metálicos resistentes al agrietamiento por tensión de sulfuro (SSC) y otras formas de corrosión inducida por H2S en la producción de petróleo y gas. Esencial para la seguridad de instalaciones en ambientes ácidos.",p:["Venezuela","Arabia Saudita","Noruega","EE.UU.","Reino Unido","Canadá","Brasil","Colombia","México","Rusia","Australia","Países Bajos","Nigeria","Argelia","China"],v:{a:true,co:"COVENIN-ISO 15156-1:2020",d:"Adoptada por FONDONORMA. Aplicada por PDVSA y contratistas petroleros venezolanos en la selección de materiales para pozos, tuberías y equipos en yacimientos con contenido de H2S, como los del Oriente venezolano."}},
+{n:"ISO 16530-1:2017",f:"2017",nm:"Industrias del Petróleo y Gas Natural — Integridad de los Pozos durante el Ciclo de Vida de los Pozos — Parte 1: Directrices",s:"Petróleo · Gas",k:"integridad pozo well integrity pozos petroleros ciclo vida upstream PDVSA",c:"Directrices para la gestión de la integridad de los pozos petroleros durante todo su ciclo de vida (perforación, terminación, producción, abandono). Aplicable a operadoras y contratistas de perforación y terminación de pozos.",p:["Venezuela","Noruega","Arabia Saudita","EE.UU.","Reino Unido","Brasil","Colombia","México","Australia","Nigeria","Angola","Rusia","Países Bajos","China","Canadá"],v:{a:true,co:"COVENIN-ISO 16530-1:2017",d:"Adoptada por FONDONORMA. Referencia técnica fundamental para PDVSA y PDVSA Servicios Petroleros en la gestión de la integridad de los pozos venezolanos, incluyendo los pozos maduros del Lago de Maracaibo y la Faja Petrolífera del Orinoco."}},
+{n:"ISO 13628-1:2005",f:"2005",nm:"Industrias del Petróleo y Gas Natural — Diseño e Instalación de Sistemas de Producción Submarina",s:"Petróleo · Gas · Offshore",k:"subsea submarino offshore producción submarina árbol de navidad tuberías subsea PDVSA",c:"Proporciona los requisitos para el diseño, fabricación, instalación y operación de sistemas de producción submarina en la industria petrolera offshore. Aplicable a operadoras y contratistas de proyectos offshore.",p:["Venezuela","Noruega","Brasil","EE.UU.","Reino Unido","Países Bajos","Australia","Nigeria","Angola","Ghana","Colombia","México","Rusia","China","Canadá"],v:{a:true,co:"COVENIN-ISO 13628-1:2005",d:"Adoptada por FONDONORMA. Aplicable en los proyectos offshore venezolanos, incluyendo los desarrollos de aguas someras en el Golfo de Venezuela y proyectos de la cuenca venezolana offshore."}},
+// ── CONSTRUCCIÓN ──
+{n:"ISO 9001:2015 (Construcción)",f:"1987 · Rev. 2015",nm:"Aplicación de ISO 9001 en el Sector de la Construcción — Ver ISO 9001",s:"Construcción · Gestión · Calidad",k:"construcción obras civiles ingeniería proyectos edificaciones contratistas constructoras MINFRA",c:"ISO 9001 tiene amplia aplicación en el sector de la construcción. Las empresas constructoras la implementan para gestionar la calidad en proyectos, procesos de licitación, subcontratación y ejecución de obras civiles, residenciales, industriales e infraestructura.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","China","EE.UU.","Alemania","Francia","Chile","Perú","Ecuador","India","Reino Unido"],v:{a:true,co:"Ver COVENIN-ISO 9001:2015",d:"Ampliamente aplicada en Venezuela en constructoras privadas y empresas contratistas del Estado. Exigida por el MINFRA (Ministerio de Infraestructura) y organismos de contratación pública para licitaciones de obras civiles."}},
+{n:"ISO 15392:2008",f:"2008",nm:"Sostenibilidad en la Edificación y las Obras Civiles — Principios Generales",s:"Construcción · Ambiental · Sostenibilidad",k:"construcción sostenible edificación sostenibilidad obras civiles verde edificio LEED",c:"Establece los principios generales para integrar la sostenibilidad en el diseño, construcción, operación, mantenimiento y demolición de edificaciones y obras civiles. Base conceptual para la construcción verde y sostenible.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","Alemania","Francia","EE.UU.","Reino Unido","China","Australia","Chile","Japón","Países Bajos"],v:{a:true,co:"COVENIN-ISO 15392:2008",d:"Adoptada por FONDONORMA. Principios de referencia para proyectos de construcción sostenible en Venezuela, complementarios a las normas COVENIN de construcción y a las exigencias del MPPA para grandes proyectos de infraestructura."}},
+{n:"ISO 21930:2017",f:"2007 · Rev. 2017",nm:"Sostenibilidad en Edificaciones y Obras de Ingeniería Civil — Declaraciones Ambientales de Productos de Construcción",s:"Construcción · Ambiental",k:"DAP EPD declaración ambiental producto construcción materiales construcción impacto ambiental",c:"Marco para la declaración ambiental de productos (DAP/EPD) de construcción, cuantificando el impacto ambiental de materiales como cemento, acero, vidrio, madera y plásticos utilizados en edificaciones.",p:["Venezuela","Alemania","Francia","Suecia","EE.UU.","Reino Unido","España","Brasil","Colombia","Chile","Japón","Australia","Noruega","Finlandia","China"],v:{a:true,co:"COVENIN-ISO 21930:2017",d:"Adoptada por FONDONORMA. Aplicable en Venezuela para fabricantes de materiales de construcción (cemento, acero, cerámicas) que declaran el impacto ambiental de sus productos ante el MPPEA y en licitaciones con requisitos de sostenibilidad."}},
+{n:"ISO 55001:2014",f:"2014",nm:"Gestión de Activos — Sistemas de Gestión — Requisitos",s:"Gestión de Activos · Construcción · Petróleo",k:"activos físicos infraestructura PDVSA CVG CORPOELEC ciclo vida mantenimiento plantas",c:"Para organizaciones que gestionan activos físicos de gran valor: servicios públicos, infraestructura vial, minería, petróleo y gas. Ayuda a maximizar el valor de los activos a lo largo de su ciclo de vida.",p:["Venezuela","Colombia","Brasil","México","Argentina","España","Reino Unido","Australia","Nueva Zelanda","Chile","China","Japón","India","Países Bajos","Alemania","Sudáfrica","Francia","Canadá"],v:{a:true,co:"COVENIN-ISO 55001:2014",d:"Adoptada por FONDONORMA. Especialmente relevante para PDVSA, CVG, CORPOELEC y otras empresas del Estado. Compatible con los planes de mantenimiento industrial y modernización de infraestructura venezolana."}},
+// ── LABORATORIOS Y METROLOGÍA ──
+{n:"ISO/IEC 17025:2017",f:"1999 · Rev. 2017",nm:"Requisitos Generales para la Competencia de los Laboratorios de Ensayo y Calibración",s:"Laboratorio · Metrología",k:"laboratorio ensayo calibración acreditación SENCAMER SVCAL PDVSA INHRR IVSS metrología",c:"Para laboratorios de ensayo, calibración y muestreo que demuestran su competencia técnica. Base para la acreditación ante organismos nacionales. Utilizada en laboratorios de salud, alimentos, ambiental, forense, farmacéutico, petrolero y construcción.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","Alemania","EE.UU.","China","Japón","Francia","Australia","Chile","Perú","Ecuador","India","Reino Unido","Suiza","Países Bajos","Canadá"],v:{a:true,co:"COVENIN-ISO/IEC 17025:2017",d:"Adoptada por FONDONORMA. El SENCAMER y el SVCAL la usan como base para la acreditación de laboratorios venezolanos. Aplicada en laboratorios del INHRR, IVSS, PDVSA y laboratorios universitarios para ensayos reglamentarios."}},
+{n:"ISO/IEC 17020:2012",f:"1998 · Rev. 2012",nm:"Evaluación de la Conformidad — Requisitos para el Funcionamiento de Diferentes Tipos de Organismos que Realizan la Inspección",s:"Laboratorio · Metrología · Inspección",k:"organismos inspección inspectores acreditación evaluación conformidad SVCAL",c:"Establece los requisitos para los organismos de inspección que evalúan diseños, productos, instalaciones, procesos o servicios. Aplicable en inspección de instalaciones eléctricas, alimentarias, industriales, vehiculares y de bienes de consumo.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","Alemania","EE.UU.","Francia","Australia","Chile","India","Perú","Reino Unido","China"],v:{a:true,co:"COVENIN-ISO/IEC 17020:2012",d:"Adoptada por FONDONORMA. Los organismos de inspección venezolanos acreditados ante el SVCAL deben cumplir esta norma. Aplicada en inspección vehicular, de instalaciones industriales y de alimentos en Venezuela."}},
+{n:"ISO/IEC 17021-1:2015",f:"2006 · Rev. 2015",nm:"Evaluación de la Conformidad — Requisitos para los Organismos que Realizan la Auditoría y la Certificación de Sistemas de Gestión",s:"Laboratorio · Metrología · Certificación",k:"organismos certificación auditores certificadores SVCAL ISO acreditación certifica",c:"Para organismos que realizan auditorías y certifican sistemas de gestión (calidad, ambiental, seguridad, energía, etc.). Establece los principios y requisitos de competencia, consistencia e imparcialidad para las entidades certificadoras.",p:["Venezuela","Colombia","México","Brasil","España","Alemania","EE.UU.","Francia","Japón","Australia","Reino Unido","India","China","Chile","Singapur"],v:{a:true,co:"COVENIN-ISO/IEC 17021-1:2015",d:"Adoptada por FONDONORMA. Norma base para la acreditación de FONDONORMA y otros organismos de certificación venezolanos ante el SVCAL que certifican ISO 9001, 14001, 45001 y otras normas en Venezuela."}},
+{n:"ISO/IEC 17024:2012",f:"2003 · Rev. 2012",nm:"Evaluación de la Conformidad — Requisitos Generales para los Organismos que Realizan la Certificación de Personas",s:"Laboratorio · Certificación de Personas",k:"certificación personas profesionales competencias auditores ingenieros certificados",c:"Para organismos que certifican la competencia de personas (auditores, ingenieros, técnicos, consultores). Asegura que los procesos de certificación de personas son objetivos, consistentes y confiables.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","EE.UU.","Alemania","Francia","Reino Unido","Australia","Japón","India","China","Singapur"],v:{a:true,co:"COVENIN-ISO/IEC 17024:2012",d:"Adoptada por FONDONORMA. Base para organismos venezolanos que certifican profesionales (auditores de calidad, inspectores, técnicos de soldadura, entre otros) acreditados ante el SVCAL."}},
+{n:"ISO/IEC 17043:2023",f:"2010 · Rev. 2023",nm:"Evaluación de la Conformidad — Requisitos Generales para los Ensayos de Aptitud",s:"Laboratorio · Metrología",k:"ensayos aptitud interlaboratorio comparación resultados laboratorio PT proficiency testing",c:"Establece los requisitos para los proveedores de ensayos de aptitud (programas de comparación interlaboratorio). Permite a los laboratorios verificar su competencia técnica comparando resultados con otros laboratorios a nivel mundial.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","Alemania","EE.UU.","Francia","Australia","Reino Unido","Japón","India","China","Chile"],v:{a:true,co:"COVENIN-ISO/IEC 17043:2023",d:"Adoptada por FONDONORMA. Los laboratorios venezolanos acreditados ante el SVCAL participan en programas de ensayos de aptitud para mantener su acreditación ISO/IEC 17025."}},
+// ── GESTIÓN DE RIESGOS ──
+{n:"ISO 31000:2018",f:"2009 · Rev. 2018",nm:"Gestión del Riesgo — Directrices",s:"Gestión · Riesgos · Compliance",k:"riesgo gestión riesgos análisis riesgo empresarial ERM Contraloría SUDEBAN control interno",c:"Principios, marcos y procesos para gestionar cualquier tipo de riesgo. De uso transversal en entidades financieras, proyectos de inversión, sector público, infraestructura crítica y operaciones industriales.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","EE.UU.","Reino Unido","Alemania","Australia","Francia","China","Chile","Perú","India","Japón","Suiza","Países Bajos","Singapur","Sudáfrica"],v:{a:true,co:"COVENIN-ISO 31000:2018",d:"Adoptada por FONDONORMA. Referenciada en las normas prudenciales de SUDEBAN y en proyectos de infraestructura del Estado. Base para sistemas de control interno bajo supervisión de la Contraloría General de la República venezolana."}},
+{n:"ISO 31022:2020",f:"2020",nm:"Gestión del Riesgo — Directrices para la Gestión del Riesgo Legal",s:"Gestión · Riesgos · Legal",k:"riesgo legal jurídico cumplimiento normativo litigios contratos responsabilidad abogados",c:"Directrices específicas para la gestión del riesgo legal en organizaciones, incluyendo riesgos contractuales, regulatorios, litigiosos, de propiedad intelectual y de cumplimiento normativo. Especialmente relevante para departamentos jurídicos y directorios corporativos.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","EE.UU.","Alemania","Francia","Reino Unido","Australia","Singapur","Chile","India","Países Bajos"],v:{a:true,co:"COVENIN-ISO 31022:2020",d:"Adoptada por FONDONORMA. De especial relevancia para abogados corporativos, gerencias jurídicas y directores de compliance en Venezuela, especialmente en el contexto del marco regulatorio venezolano con múltiples organismos de supervisión (SUDEBAN, SUNAVAL, SUNDDE, SAREN)."}},
+// ── RESPONSABILIDAD SOCIAL Y GOBERNANZA ──
+{n:"ISO 26000:2010",f:"2010 (no certificable)",nm:"Guía sobre Responsabilidad Social",s:"Responsabilidad Social · Gobernanza",k:"RSE RSC responsabilidad social empresarial sostenibilidad derechos humanos LOTTT comunidad",c:"Orientación para organizaciones que contribuyen al desarrollo sostenible. Siete materias: gobernanza, derechos humanos, prácticas laborales, medio ambiente, prácticas justas, consumidores y participación en la comunidad.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","Alemania","Japón","China","Francia","Suecia","Dinamarca","Chile","Perú","India","Australia","Reino Unido","Sudáfrica","Kenya","Marruecos"],v:{a:true,co:"COVENIN-ISO 26000:2010",d:"Adoptada por FONDONORMA. Referenciada en programas de RSE de empresas venezolanas del sector petrolero, minero y telecomunicaciones. Compatible con la LOTTT venezolana."}},
+{n:"ISO 37000:2021",f:"2021",nm:"Gobernanza de las Organizaciones — Directrices",s:"Gobernanza · Compliance",k:"gobernanza corporativa directorio junta gobierno corporativo buen gobierno transparencia",c:"Marco de principios y recomendaciones para el buen gobierno de cualquier organización. Aborda la rendición de cuentas, la transparencia, los derechos de los grupos de interés, la estrategia y la supervisión. Aplicable a empresas, organismos públicos y entidades sin fines de lucro.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","Alemania","Reino Unido","Francia","EE.UU.","Australia","Singapur","India","Chile","Países Bajos"],v:{a:true,co:"COVENIN-ISO 37000:2021",d:"Adoptada por FONDONORMA. Referencia para los programas de buen gobierno corporativo en Venezuela, aplicable a empresas del Estado supervisadas por la SUNAI y a corporaciones privadas que adoptan estándares de gobierno corporativo."}},
+{n:"ISO 37001:2016",f:"2016",nm:"Sistemas de Gestión Antisoborno — Requisitos con Orientación para su Uso",s:"Compliance · Ética · Gobernanza",k:"antisoborno corrupción soborno compliance ética integridad contratación pública Contraloría",c:"Sistema para prevenir, detectar y abordar el soborno en organizaciones públicas y privadas. Especialmente relevante en contrataciones públicas, construcción, farmacéutico, petróleo y gas, financiero y comercio internacional.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","Reino Unido","Alemania","Francia","EE.UU.","China","Chile","Perú","India","Australia","Suiza","Singapur","Países Bajos","Italia","Japón"],v:{a:true,co:"COVENIN-ISO 37001:2016",d:"Adoptada por FONDONORMA. Relevante en Venezuela en programas de integridad corporativa. Compatible con la Ley Contra la Corrupción venezolana. Recomendada para empresas que operan con contratistas del Estado."}},
+{n:"ISO 37002:2021",f:"2021",nm:"Sistemas de Gestión para la Denuncia de Irregularidades — Directrices",s:"Compliance · Ética · Gobernanza",k:"whistleblowing denuncias denuncia irregularidades canal ético compliance integridad",c:"Proporciona directrices para establecer, implementar, mantener y mejorar un sistema de gestión para la denuncia de irregularidades (whistleblowing). Aplicable a organizaciones de cualquier tipo que deseen gestionar de forma segura y confidencial las denuncias internas.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","Alemania","Reino Unido","Francia","EE.UU.","Australia","Singapur","Chile","India","Países Bajos"],v:{a:true,co:"COVENIN-ISO 37002:2021",d:"Adoptada por FONDONORMA. Complementaria al sistema antisoborno ISO 37001 y al programa de integridad corporativa venezolano. Relevante para empresas con canales de denuncia éticos bajo supervisión de la Contraloría General."}},
+{n:"ISO 37301:2021",f:"2021 (reemplaza ISO 19600)",nm:"Sistemas de Gestión del Cumplimiento — Requisitos con Orientación para su Uso",s:"Compliance · Gestión · Gobernanza",k:"compliance cumplimiento normativo sistema gestión SUDEBAN SUNAVAL SUDESEG contratación pública regulatorio",c:"Para organizaciones de todo tipo que establecen un programa de gestión del cumplimiento (compliance). Es certificable. Esencial en entidades financieras, empresas públicas, multinacionales y organizaciones con alta exposición regulatoria.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","Alemania","Reino Unido","EE.UU.","Japón","China","Singapur","Australia","Francia","Chile","India","Países Bajos","Suiza","Italia","Sudáfrica"],v:{a:true,co:"COVENIN-ISO 37301:2021",d:"Adoptada por FONDONORMA. Aplicable para empresas venezolanas supervisadas por SUDEBAN, SUNAVAL, SUDESEG y en procesos de contratación pública bajo la Ley de Contrataciones Públicas venezolana."}},
+{n:"ISO 37120:2018",f:"2014 · Rev. 2018",nm:"Ciudades y Comunidades Sostenibles — Indicadores para los Servicios Urbanos y la Calidad de Vida",s:"Gobernanza · Ciudades · Sostenibilidad",k:"ciudades inteligentes alcaldías municipios indicadores urbanos calidad vida servicios públicos",c:"Define indicadores normalizados para medir el desempeño de las ciudades en áreas como economía, educación, energía, medio ambiente, salud, recreación, seguridad, vivienda, transporte y agua. Aplicable a gobiernos locales y municipios.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","EE.UU.","China","Japón","Alemania","Francia","India","Australia","Chile","Perú","Ecuador","Singapur","Emiratos Árabes"],v:{a:true,co:"COVENIN-ISO 37120:2018",d:"Adoptada por FONDONORMA. Referencia para alcaldías y gobernaciones venezolanas en la medición del desempeño urbano y la planificación de ciudades sostenibles bajo el marco del MPPVH y el Plan de la Patria."}},
+// ── ENERGÍA ──
+{n:"ISO 50001:2018",f:"2011 · Rev. 2018",nm:"Sistemas de Gestión de la Energía — Requisitos con Orientación para su Uso",s:"Energía · Ambiental · Gestión",k:"energía eficiencia energética MPPEE petroquímica aluminio acero CORPOELEC consumo eléctrico",c:"Para organizaciones que consumen energía. Permite reducir consumo, costos operativos y emisiones de CO2. Aplicable en manufactura, edificios comerciales, organismos públicos, hospitales y sector energético.",p:["Venezuela","Colombia","México","Brasil","España","Alemania","China","EE.UU.","Japón","Francia","Italia","Chile","Perú","India","Australia","Reino Unido","Canadá","Suecia","Dinamarca","Polonia"],v:{a:true,co:"COVENIN-ISO 50001:2018",d:"Adoptada por FONDONORMA. Especialmente relevante bajo las políticas de eficiencia energética del MPPEE y en industrias con alta demanda energética como petroquímica, aluminio y acero."}},
+// ── CONTINUIDAD DEL NEGOCIO ──
+{n:"ISO 22301:2019",f:"2012 · Rev. 2019",nm:"Seguridad y Resiliencia — Sistemas de Gestión de la Continuidad del Negocio — Requisitos",s:"Seguridad · Continuidad del Negocio",k:"continuidad negocio BCP DRP plan continuidad desastre contingencia eléctrica SUDEBAN crisis resiliencia",c:"Para organizaciones que gestionan la continuidad operacional ante interrupciones: desastres naturales, ciberataques, pandemias, fallas de infraestructura. Especialmente para entidades financieras, hospitales, servicios esenciales y organismos gubernamentales.",p:["Venezuela","Colombia","México","Argentina","Brasil","España","Reino Unido","Japón","Singapur","Alemania","EE.UU.","Australia","Francia","China","Chile","India","Países Bajos","Suiza","Emiratos Árabes","Sudáfrica"],v:{a:true,co:"COVENIN-ISO 22301:2019",d:"Adoptada por FONDONORMA. Alta relevancia para el sector bancario venezolano (SUDEBAN), telecomunicaciones (CONATEL) y servicios públicos. Especialmente importante ante contingencias eléctricas y operacionales en Venezuela."}},
+// ── GESTIÓN DE PROYECTOS ──
+{n:"ISO 21502:2020",f:"2012 · Rev. 2020",nm:"Gestión de Proyectos, Programas y Portafolios — Directrices de Gestión de Proyectos",s:"Gestión de Proyectos",k:"proyectos gestión proyectos PMI PMBOK dirección proyectos ciclo vida gerencia",c:"Directrices para la gestión de proyectos de cualquier tipo, tamaño y complejidad. Aplicable a directores de proyecto, oficinas de gestión de proyectos (PMO) y patrocinadores en cualquier sector.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","EE.UU.","Alemania","Francia","Japón","Reino Unido","Australia","India","China","Chile","Singapur","Países Bajos","Suiza"],v:{a:true,co:"COVENIN-ISO 21502:2020",d:"Adoptada por FONDONORMA. Complementaria al PMBoK del PMI. Aplicada en Venezuela en proyectos del sector público, privado, petrolero y de infraestructura bajo el marco de planificación del MPPPP (Ministerio de Planificación)."}},
+{n:"ISO 21500:2021",f:"2012 · Rev. 2021",nm:"Gestión de Proyectos, Programas y Portafolios — Contexto y Conceptos",s:"Gestión de Proyectos",k:"proyectos programas portafolios contexto conceptos gobernanza PMO oficina proyectos",c:"Proporciona el contexto y los conceptos fundamentales para la gestión de proyectos, programas y portafolios, incluyendo la gobernanza y la alineación con la estrategia organizacional. Marco conceptual complementario a ISO 21502.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","EE.UU.","Alemania","Francia","Japón","Reino Unido","Australia","India","China","Chile"],v:{a:true,co:"COVENIN-ISO 21500:2021",d:"Adoptada por FONDONORMA. Referencia de contexto para la gestión de proyectos en Venezuela en proyectos gubernamentales y corporativos de gran escala."}},
+// ── TRANSPORTE Y LOGÍSTICA ──
+{n:"ISO 39001:2012",f:"2012",nm:"Sistemas de Gestión de la Seguridad Vial — Requisitos con Orientación para su Uso",s:"Transporte · Seguridad Vial",k:"seguridad vial tránsito accidentes INTT transporte terrestre flota vehicular carreteras",c:"Para organizaciones que interactúen con el sistema de tránsito vial: empresas de transporte y logística, organismos de tránsito, constructoras de vías y operadoras de flotas vehiculares.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","Suecia","Reino Unido","Australia","Chile","Perú","Ecuador","Países Bajos","Japón","China","India","Alemania","Francia","Sudáfrica","Marruecos"],v:{a:true,co:"COVENIN-ISO 39001:2012",d:"Adoptada por FONDONORMA. Relevante para el INTT, empresas de transporte público y concesionarias de carreteras venezolanas. Compatible con los planes de seguridad vial del Ministerio del Poder Popular para el Transporte."}},
+{n:"ISO 28000:2022",f:"2007 · Rev. 2022",nm:"Seguridad y Resiliencia — Sistemas de Gestión de la Seguridad de la Cadena de Suministro",s:"Transporte · Logística · Cadena de Suministro",k:"cadena suministro logística puertos aduanas SENIAT comercio exterior seguridad supply chain",c:"Para organizaciones con cadenas de suministro complejas: manufactura, comercio internacional, puertos, aduanas, logística y transporte multimodal. Gestiona riesgos de seguridad que afectan la cadena de suministro.",p:["Venezuela","Colombia","México","Panamá","Brasil","España","EE.UU.","Alemania","China","Japón","Singapur","Países Bajos","Reino Unido","Australia","Francia","India","Emiratos Árabes","Sudáfrica","Corea del Sur","Turquía"],v:{a:true,co:"COVENIN-ISO 28000:2022",d:"Adoptada por FONDONORMA. De aplicación en puertos venezolanos (La Guaira, Puerto Cabello) y en empresas con comercio exterior. Complementaria a las normas aduaneras del SENIAT."}},
+{n:"ISO 44001:2017",f:"2017",nm:"Sistemas de Gestión de las Relaciones de Colaboración — Marco y Requisitos",s:"Transporte · Gestión · Alianzas",k:"alianzas joint venture colaboración empresas mixtas PDVSA socios estratégicos consorcios",c:"Para organizaciones que establecen relaciones de colaboración: joint ventures, alianzas público-privadas, consorcios y cadenas de suministro colaborativas. Facilita la gestión de la confianza mutua y la creación de valor compartido.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","Reino Unido","Alemania","Francia","Australia","Japón","Singapur","India","Países Bajos","Chile","Emiratos Árabes","China","Suecia","Sudáfrica","Canadá"],v:{a:true,co:"COVENIN-ISO 44001:2017",d:"Adoptada por FONDONORMA. Relevante en Venezuela para alianzas estratégicas entre el sector privado y las empresas del Estado, acuerdos de joint venture con socios internacionales y en las empresas mixtas del sector petrolero reguladas por PDVSA."}},
+// ── GESTIÓN DEL CONOCIMIENTO Y PERSONAS ──
+{n:"ISO 30401:2018",f:"2018",nm:"Sistemas de Gestión del Conocimiento — Requisitos",s:"Gestión · Conocimiento",k:"gestión conocimiento KM conocimiento organizacional aprendizaje lecciones aprendidas innovación",c:"Establece los requisitos para un sistema de gestión del conocimiento organizacional, incluyendo la identificación, creación, captura, compartición y aplicación del conocimiento. Aplicable en cualquier organización que busque capitalizar su conocimiento institucional.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","EE.UU.","Alemania","Francia","Japón","Reino Unido","Australia","India","China","Singapur","Chile"],v:{a:true,co:"COVENIN-ISO 30401:2018",d:"Adoptada por FONDONORMA. Relevante para universidades venezolanas, centros de investigación, empresas del Estado y organizaciones con alta rotación de personal que requieren gestionar su conocimiento institucional."}},
+{n:"ISO 30301:2019",f:"2011 · Rev. 2019",nm:"Información y Documentación — Sistemas de Gestión para los Documentos — Requisitos",s:"Gestión · Documentación",k:"documentos registros gestión documental archivo expedientes trazabilidad documentación",c:"Establece los requisitos para un sistema de gestión de documentos y registros en organizaciones. Aplicable en cualquier entidad que necesite gestionar sus documentos y registros de forma sistemática, incluyendo archivos públicos y privados.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","EE.UU.","Alemania","Francia","Reino Unido","Australia","Japón","India","Chile","Singapur"],v:{a:true,co:"COVENIN-ISO 30301:2019",d:"Adoptada por FONDONORMA. Aplicable en Venezuela en organismos públicos (SAREN), empresas privadas y entidades financieras para la gestión de sus documentos y expedientes bajo los requisitos del Archivo General de la Nación venezolano."}},
+// ── EDUCACIÓN ──
+{n:"ISO 21001:2018",f:"2018",nm:"Organizaciones Educativas — Sistemas de Gestión para Organizaciones Educativas — Requisitos",s:"Educación · Gestión",k:"educación universidades institutos colegios CNU MPPE formación académica calidad educativa",c:"Para organizaciones que proveen servicios educativos: universidades, colegios, institutos técnicos, centros de formación. Busca mejorar la satisfacción de los estudiantes y beneficiarios del proceso educativo.",p:["Venezuela","Colombia","México","Argentina","Brasil","España","Japón","China","India","Alemania","Francia","Chile","Perú","Ecuador","Australia","Reino Unido","Singapur","Turquía","Marruecos","Sudáfrica"],v:{a:true,co:"COVENIN-ISO 21001:2018",d:"Adoptada por FONDONORMA. De creciente interés para universidades públicas y privadas venezolanas, institutos universitarios tecnológicos y centros de formación supervisados por el CNU y el MPPE."}},
+{n:"ISO 29990:2010",f:"2010",nm:"Servicios de Aprendizaje para la Educación y Formación No Formal — Requisitos Básicos para los Prestadores de Servicios",s:"Educación · Formación",k:"formación continua capacitación no formal aprendizaje cursos talleres e-learning educación para el trabajo",c:"Para proveedores de servicios de aprendizaje y formación no formal: centros de capacitación, empresas de formación corporativa, plataformas e-learning y consultores de formación. Establece los requisitos para garantizar la calidad de los servicios de formación.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","Alemania","China","EE.UU.","Francia","India","Australia","Chile","Perú","Singapur"],v:{a:true,co:"COVENIN-ISO 29990:2010",d:"Adoptada por FONDONORMA. Aplicable en Venezuela en centros de formación certificados por el INCES y en proveedores corporativos de capacitación que buscan certificar la calidad de sus servicios de formación."}},
+// ── TURISMO ──
+{n:"ISO 21101:2014",f:"2014",nm:"Turismo de Aventura — Sistemas de Gestión de la Seguridad — Requisitos",s:"Turismo · Seguridad",k:"turismo aventura ecoturismo senderismo montaña deportes extremos seguridad turística INATUR",c:"Para organizaciones que proveen servicios de turismo de aventura: senderismo, escalada, rappel, kayak, parapente y actividades al aire libre en entornos naturales. Establece requisitos de seguridad para los operadores de turismo aventura.",p:["Venezuela","Colombia","Ecuador","Perú","Bolivia","Chile","Argentina","Brasil","España","EE.UU.","Australia","Nueva Zelanda","Costa Rica","Canadá","Nepal"],v:{a:true,co:"COVENIN-ISO 21101:2014",d:"Adoptada por FONDONORMA. Aplicable en Venezuela para operadores de turismo aventura en Los Andes, Los Llanos, Los Roques y el Parque Nacional Canaima. Complementa las normativas del INATUR y las áreas bajo protección ambiental de INPARQUES."}},
+{n:"ISO 21416:2021",f:"2021",nm:"Turismo Sostenible y Responsable — Actividades Relacionadas con los Ecosistemas Acuáticos — Requisitos",s:"Turismo · Ambiental",k:"turismo acuático buceo snorkeling arrecifes de coral marino submarino Los Roques",c:"Para organizaciones que operan servicios turísticos en ecosistemas acuáticos: buceo, snorkeling, navegación y observación de vida marina. Establece requisitos de sostenibilidad para minimizar el impacto en ecosistemas acuáticos.",p:["Venezuela","Colombia","Ecuador","Brasil","México","España","Australia","Filipinas","Indonesia","Maldivas","Costa Rica","Tailandia","EE.UU.","Belice","Bahamas"],v:{a:true,co:"COVENIN-ISO 21416:2021",d:"Adoptada por FONDONORMA. Especialmente relevante para los operadores turísticos de Los Roques, Morrocoy y Mochima, parques nacionales con ecosistemas marinos de alta fragilidad bajo supervisión de INPARQUES y del MPPA."}},
+// ── SOCIAL Y COMUNITARIA ──
+{n:"ISO 20121:2012",f:"2012",nm:"Sistemas de Gestión para la Sostenibilidad de los Eventos — Requisitos con Orientación para su Uso",s:"Sostenibilidad · Eventos",k:"eventos sostenibles ferias congresos festivales sostenibilidad eventos corporativos",c:"Para organizaciones que planifican, organizan y gestionan eventos: congresos, ferias, festivales, eventos deportivos y ceremonias. Busca reducir el impacto ambiental y social de los eventos mejorando la sostenibilidad.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","Reino Unido","EE.UU.","Alemania","Francia","Australia","Japón","China","Chile","India"],v:{a:true,co:"COVENIN-ISO 20121:2012",d:"Adoptada por FONDONORMA. Aplicable en Venezuela para organizadores de ferias industriales, congresos empresariales y eventos culturales que buscan certificar su gestión sostenible."}},
+{n:"ISO 37101:2016",f:"2016",nm:"Desarrollo Sostenible en Comunidades — Sistema de Gestión para el Desarrollo Sostenible — Requisitos con Orientación para su Uso",s:"Sostenibilidad · Comunidades · Gobernanza",k:"comunidades sostenibles desarrollo local municipios alcaldías barrios urbanismo participación ciudadana",c:"Para comunidades, municipios y organizaciones que gestionan el desarrollo sostenible local. Proporciona un marco para integrar la sostenibilidad en la planificación urbana, la gobernanza local y la participación ciudadana.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","Francia","Alemania","EE.UU.","China","India","Chile","Perú","Suecia","Finlandia"],v:{a:true,co:"COVENIN-ISO 37101:2016",d:"Adoptada por FONDONORMA. Referencia para alcaldías y consejos comunales venezolanos que gestionan proyectos de desarrollo local sostenible, en el marco del sistema de planificación participativa venezolana."}},
+// ── INNOVATION ──
+{n:"ISO 56002:2019",f:"2019 (no certificable)",nm:"Gestión de la Innovación — Sistema de Gestión de la Innovación — Orientación",s:"Innovación · Gestión",k:"innovación I+D investigación desarrollo emprendimiento startups MPPCTII parques tecnológicos",c:"Norma de orientación para sistematizar las capacidades de innovación organizacional. Útil para empresas tecnológicas, centros de I+D, startups, universidades y organismos que promueven ecosistemas de innovación.",p:["Venezuela","Colombia","México","Argentina","Chile","Brasil","España","Alemania","Japón","Corea del Sur","China","Suecia","Finlandia","Israel","EE.UU.","Francia","India","Australia","Países Bajos","Suiza"],v:{a:true,co:"COVENIN-ISO 56002:2019",d:"Adoptada por FONDONORMA. Relevante para el ecosistema de innovación venezolano desde el MPPCTII. Aplicación en parques tecnológicos, centros universitarios y empresas que desarrollan capacidades de innovación formal."}},
+// ── METROLOGÍA Y NORMALIZACIÓN ──
+{n:"ISO/IEC 17034:2016",f:"2016",nm:"Requisitos Generales para la Competencia de los Productores de Materiales de Referencia",s:"Metrología · Laboratorio",k:"materiales de referencia patrones metrología calibración trazabilidad",c:"Establece los requisitos de competencia para los productores de materiales de referencia utilizados en la calibración de equipos de laboratorio y la verificación de métodos analíticos. Base para la trazabilidad metrológica.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","Alemania","EE.UU.","Francia","Japón","Reino Unido","Australia","India","China","Suiza"],v:{a:true,co:"COVENIN-ISO/IEC 17034:2016",d:"Adoptada por FONDONORMA. Aplicable al SENCAMER y al laboratorio nacional de metrología venezolano para la producción y certificación de materiales de referencia usados en laboratorios acreditados."}},
+{n:"ISO/IEC Guide 99:2007",f:"2007",nm:"Vocabulario Internacional de Metrología (VIM) — Conceptos Fundamentales y Generales, y Términos Asociados",s:"Metrología · Laboratorio",k:"metrología vocabulario medición incertidumbre unidades SI exactitud precisión",c:"Establece el vocabulario internacional de metrología (VIM), definiendo los conceptos fundamentales utilizados en medición, calibración e incertidumbre. Referencia para todos los laboratorios de metrología y calibración.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","Alemania","Francia","EE.UU.","Japón","India","China","Australia","Reino Unido","Suiza"],v:{a:true,co:"COVENIN VIM:2007",d:"Adoptado por FONDONORMA y SENCAMER como vocabulario metrológico nacional en Venezuela. Referencia obligatoria para el LNMV (Laboratorio Nacional de Metrología de Venezuela)."}},
+// ── ESTADÍSTICA Y MUESTREO ──
+{n:"ISO 2859-1:1999",f:"1974 · Rev. 1999",nm:"Procedimientos de Muestreo para la Inspección por Atributos — Parte 1: Planes de Muestreo Indexados por el Nivel de Calidad Aceptable (NCA)",s:"Estadística · Metrología · Calidad",k:"muestreo inspección NCA atributos AQL control calidad producto",c:"Establece los planes de muestreo para la inspección de lotes de productos por atributos, indexados por el Nivel de Calidad Aceptable (NCA/AQL). Utilizada en control de recepción de materias primas, materiales e inspección de producción.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","EE.UU.","Alemania","Japón","China","Francia","India","Australia","Chile","Reino Unido"],v:{a:true,co:"COVENIN-ISO 2859-1:1999",d:"Adoptada por FONDONORMA. Utilizada en Venezuela en el control de calidad de recepción de materiales en industrias manufactureras, agroalimentarias y en inspecciones del SENCAMER."}},
+{n:"ISO 7870-2:2013",f:"2013",nm:"Gráficos de Control — Parte 2: Gráficos de Control de Shewhart",s:"Estadística · Calidad · Metrología",k:"gráficos control SPC control estadístico procesos Shewhart X-barra R variabilidad",c:"Establece los principios y los procedimientos para la construcción y el uso de los gráficos de control de Shewhart (X-barra, R, S, p, np, c, u) para el control estadístico de procesos. Aplicable en manufactura, servicios y procesos continuos.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","EE.UU.","Alemania","Japón","China","Francia","India","Australia","Chile","Korea"],v:{a:true,co:"COVENIN-ISO 7870-2:2013",d:"Adoptada por FONDONORMA. Referencia para el control estadístico de procesos en industrias venezolanas, especialmente en manufactura, petroquímica y procesos continuos que requieren monitoreo de variabilidad."}},
+// ── SOLDADURA ──
+{n:"ISO 3834-1:2021",f:"1994 · Rev. 2021",nm:"Requisitos de Calidad para el Soldeo por Fusión de Materiales Metálicos — Parte 1: Criterios para la Selección del Nivel Apropiado de Requisitos de Calidad",s:"Soldadura · Construcción · Metalmecánica",k:"soldadura soldeo calidad metalmecánica fabricación estructuras metálicas certificación soldadores",c:"Establece los requisitos de calidad para el soldeo por fusión de materiales metálicos, desde el nivel comprehensivo hasta el elemental. Aplicable en fabricación de estructuras metálicas, recipientes a presión, industria naval, construcción y fabricación de equipos industriales.",p:["Venezuela","Colombia","Brasil","México","Argentina","España","Alemania","EE.UU.","Japón","China","Francia","Reino Unido","India","Italia","Australia"],v:{a:true,co:"COVENIN-ISO 3834-1:2021",d:"Adoptada por FONDONORMA. Aplicada en la industria metalmecánica venezolana, construcción de infraestructura, industria petrolera (PDVSA) y fabricación de recipientes a presión. Base para la certificación de soldadores en Venezuela."}},
+// ── SEGURIDAD FÍSICA Y GESTIÓN ──
+{n:"ISO 18788:2015",f:"2015",nm:"Sistema de Gestión para las Operaciones de Seguridad Privada — Requisitos con Orientación para su Uso",s:"Seguridad · Gestión",k:"seguridad privada vigilancia guardia operaciones seguridad VIGISEL",c:"Para organizaciones que proveen servicios de seguridad privada o que gestionan operaciones de seguridad. Establece los requisitos para gestionar los riesgos operativos y asegurar la prestación ética y legal de servicios de seguridad.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","EE.UU.","Reino Unido","Sudáfrica","Nigeria","Kenia","Irak","Afganistán","Emiratos Árabes","Australia"],v:{a:true,co:"COVENIN-ISO 18788:2015",d:"Adoptada por FONDONORMA. Aplicable en Venezuela para empresas de seguridad privada reguladas por el DAEX (Dirección de Armamento del Ejército) y el MIPP (Ministerio del Interior) bajo la Ley del Ejercicio de la Actividad de Seguridad Privada."}},
+// ── TEXTILE Y QUÍMICA ──
+{n:"ISO 105-B02:2014",f:"1959 · Rev. 2014",nm:"Textiles — Ensayos de Solidez del Color — Parte B02: Solidez del Color a la Luz Artificial (Lámpara de Arco de Xenón)",s:"Textiles · Laboratorio",k:"textiles solidez color luz decoloración tejido ropa hilados",c:"Método de ensayo para determinar la solidez del color de los textiles a la exposición a luz artificial de arco de xenón. Utilizado por laboratorios de control de calidad en la industria textil, de confección y de colorantes.",p:["Venezuela","Colombia","Brasil","México","España","India","China","EE.UU.","Alemania","Italia","Francia","Bangladesh","Turquía","Pakistán","Vietnam"],v:{a:true,co:"COVENIN-ISO 105-B02:2014",d:"Adoptada por FONDONORMA. Utilizada en laboratorios de la industria textil venezolana y por el SENCAMER en la verificación de calidad de productos textiles importados y de fabricación nacional."}},
+// ── EMBALAJE Y PACKAGING ──
+{n:"ISO 11607-1:2019",f:"2003 · Rev. 2019",nm:"Embalaje para Productos Sanitarios Esterilizados Terminalmente — Parte 1: Requisitos para los Materiales, Sistemas de Barrera Estéril y Sistemas de Embalaje",s:"Salud · Dispositivos Médicos · Embalaje",k:"embalaje estéril productos médicos esterilización packaging médico barrera",c:"Establece los requisitos para los materiales y sistemas de embalaje de dispositivos médicos esterilizados terminalmente. Asegura que el embalaje mantenga la esterilidad hasta el punto de uso.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","EE.UU.","Alemania","Japón","Francia","China","Australia","Reino Unido","Suiza","India"],v:{a:true,co:"COVENIN-ISO 11607-1:2019",d:"Adoptada por FONDONORMA. Aplicable en Venezuela para fabricantes e importadores de productos médicos esterilizados que deben registrarse ante el INHRR y el MPPS."}},
+// ── COMUNICACIONES Y DOCUMENTACIÓN ──
+{n:"ISO 216:2007",f:"1975 · Rev. 2007",nm:"Papeles de Escritura y Determinados Materiales Impresos — Formatos de Serie A y B — Dimensiones",s:"Documentación · Comunicaciones",k:"papel tamaño A4 A3 carta oficio formato papel documentos impresión",c:"Define los formatos de papel de la serie A (A0 a A10) y B (B0 a B10), internacionalmente normalizados. El A4 es el formato de papel más utilizado en el mundo para documentos de oficina y comunicaciones.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","Alemania","Francia","China","Japón","India","Australia","Reino Unido","Chile","Perú"],v:{a:true,co:"COVENIN-ISO 216:2007",d:"Adoptada por FONDONORMA. El formato A4 es el estándar venezolano para documentos de oficina y comunicaciones. El formato oficio (carta extendida) coexiste en Venezuela para documentos jurídicos según las normas procesales venezolanas."}},
+{n:"ISO 8601:2019",f:"1988 · Rev. 2019",nm:"Fecha y Hora — Representaciones para el Intercambio de Información",s:"Documentación · TI",k:"fechas horas formato ISO fecha AAAA-MM-DD intercambio datos digital",c:"Define el formato internacional para la representación de fechas y horas en sistemas de información, documentos e intercambios de datos. El formato básico es AAAA-MM-DD. Esencial para interoperabilidad de sistemas digitales.",p:["Venezuela","Colombia","México","Brasil","España","Alemania","EE.UU.","Francia","Japón","China","India","Australia","Reino Unido","Chile","Argentina"],v:{a:true,co:"COVENIN-ISO 8601:2019",d:"Adoptada por FONDONORMA. Referencia para sistemas de información venezolanos, intercambio de datos gubernamentales y empresariales, y para la interoperabilidad de los sistemas del SENIAT, BCV y organismos públicos venezolanos."}},
+{n:"ISO 3166-1:2020",f:"1974 · Rev. 2020",nm:"Códigos para la Representación de los Nombres de los Países y sus Subdivisiones — Parte 1: Códigos de País",s:"Documentación · Comercio Internacional",k:"códigos países ISO código país Venezuela VE VEN nomenclatura comercio exterior",c:"Define los códigos alfabéticos y numéricos de dos y tres caracteres para representar los nombres de los países. Venezuela = VE (alpha-2) / VEN (alpha-3) / 862 (numérico). Utilizado en comercio internacional, sistemas de información, pasaportes y formularios aduaneros.",p:["Venezuela","Colombia","Argentina","México","Brasil","España","EE.UU.","Alemania","Francia","China","Japón","India","Australia","Reino Unido","Chile"],v:{a:true,co:"COVENIN-ISO 3166-1:2020",d:"Adoptada por FONDONORMA. Los códigos de país ISO 3166 son utilizados por el SENIAT para operaciones aduaneras, por el BCV para transacciones financieras internacionales y por todas las plataformas digitales venezolanas que requieren identificación de país."}},
+// ── GESTIÓN DEL CAPITAL HUMANO ──
+{n:"ISO 30408:2016",f:"2016",nm:"Gestión del Capital Humano — Directrices sobre Gobernanza del Personal",s:"Recursos Humanos · Gestión",k:"capital humano recursos humanos gestión personas gobernanza empleo talento organizacional",c:"Proporciona directrices para la gobernanza del personal en las organizaciones, incluyendo la transparencia en la gestión del capital humano, los reportes de gestión de personas y la rendición de cuentas al directorio.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","EE.UU.","Alemania","Francia","Reino Unido","Australia","Japón","India","China","Chile"],v:{a:true,co:"COVENIN-ISO 30408:2016",d:"Adoptada por FONDONORMA. Referencia para la gestión del capital humano en empresas venezolanas, complementaria a las obligaciones del empleador venezolano bajo la LOTTT y las normativas del MINPPTRASS (Ministerio del Poder Popular para el Proceso Social del Trabajo)."}},
+// ── CEMENTO Y CONSTRUCCIÓN ──
+{n:"ISO 679:2009",f:"1989 · Rev. 2009",nm:"Cemento — Métodos de Ensayo — Determinación de la Resistencia Mecánica",s:"Construcción · Laboratorio · Metrología",k:"cemento resistencia mecánica ensayo mortero construcción materiales hormigón",c:"Especifica los métodos de ensayo para determinar la resistencia mecánica de los cementos hidráulicos, incluyendo la preparación de probetas de mortero y los ensayos de flexión y compresión. Aplicado en laboratorios de materiales de construcción.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","Alemania","Francia","China","India","EE.UU.","Italia","Chile","Perú","Ecuador"],v:{a:true,co:"COVENIN-ISO 679:2009",d:"Adoptada por FONDONORMA. Aplicada en Venezuela por laboratorios de control de calidad de cemento en CEMEX Venezuela, Lafarge-Holcim y MONCECA, y en laboratorios universitarios y del MTC para verificación de materiales de construcción."}},
+// ── GESTIÓN FARMACÉUTICA ──
+{n:"ISO 13408-1:2008",f:"1998 · Rev. 2008",nm:"Procesado Aséptico de Productos Sanitarios — Parte 1: Requisitos Generales",s:"Salud · Farmacéutico · Asepsia",k:"aséptico farmacéutico producción aséptica sala limpia cleanroom inyectables biológicos",c:"Establece los requisitos generales para el procesado aséptico de productos sanitarios, incluyendo el diseño de instalaciones, validación de procesos, gestión ambiental y personal. Aplicable en fabricación de medicamentos inyectables, biológicos y dispositivos estériles.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","EE.UU.","Alemania","Francia","Japón","China","India","Suiza","Australia","Reino Unido"],v:{a:true,co:"COVENIN-ISO 13408-1:2008",d:"Adoptada por FONDONORMA. Aplicable en Venezuela para laboratorios farmacéuticos productores de medicamentos inyectables y biológicos bajo supervisión del INHRR y la SUFARMA (Superintendencia de Actividades Farmacéuticas)."}},
+// ── GESTIÓN FORESTAL ──
+{n:"ISO 38200:2018",f:"2018",nm:"Cadena de Custodia de Madera y Productos de Madera",s:"Ambiental · Forestal",k:"madera cadena custodia forestal certificación maderas tropicales bosques",c:"Establece los requisitos para la cadena de custodia de la madera y productos de madera (muebles, papel, embalajes de madera) para asegurar su origen de fuentes legales y sostenibles.",p:["Venezuela","Colombia","Brasil","Perú","Ecuador","Bolivia","México","España","EE.UU.","Alemania","Francia","Japón","Australia","Suecia","Finlandia"],v:{a:true,co:"COVENIN-ISO 38200:2018",d:"Adoptada por FONDONORMA. Relevante para la industria forestal venezolana supervisada por el MPPEA y el SERFORVEN (Servicio Forestal Venezolano). Aplicable en exportadores de madera y productos derivados."}},
+// ── BANCA Y FINANZAS ──
+{n:"ISO 20022:2013",f:"2004 · Rev. 2013",nm:"Servicios Financieros — Estándar Universal de Mensajería Financiera",s:"Finanzas · TI · Banca",k:"mensajería financiera SWIFT pagos transferencias BCV SUDEBAN banca electrónica fintech",c:"Estándar universal para el intercambio de mensajes financieros entre instituciones financieras. Cubre pagos, operaciones de valores, finanzas corporativas, cambio de divisas y gestión de la tesorería. Está reemplazando gradualmente los mensajes SWIFT.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","EE.UU.","Alemania","Francia","Reino Unido","Japón","China","Singapur","Países Bajos","Australia"],v:{a:true,co:"COVENIN-ISO 20022:2013",d:"Adoptada por FONDONORMA. Relevante para el sistema financiero venezolano bajo supervisión del BCV y SUDEBAN, especialmente para la modernización de los sistemas de pagos interbancarios y las operaciones de la cámara de compensación venezolana."}},
+// ── TELECOMUNICACIONES ──
+{n:"ISO/IEC 18045:2022",f:"2005 · Rev. 2022",nm:"Tecnología de la Información — Seguridad de las TI — Metodología para la Evaluación de la Seguridad de las TI (complemento de ISO/IEC 15408)",s:"Tecnología · Seguridad · Telecomunicaciones",k:"evaluación seguridad TI criterios comunes CONATEL telecomunicaciones ciberseguridad evaluación",c:"Metodología complementaria al estándar ISO/IEC 15408 (Criterios Comunes) para la evaluación de la seguridad de los productos y sistemas de tecnología de la información. Aplicable en laboratorios de evaluación de seguridad y organismos de certificación.",p:["Venezuela","Colombia","México","Brasil","España","EE.UU.","Alemania","Francia","Japón","Australia","Reino Unido","Singapur","India","China","Corea del Sur"],v:{a:true,co:"COVENIN-ISO/IEC 18045:2022",d:"Adoptada por FONDONORMA. Referencia técnica para la evaluación de seguridad en productos de telecomunicaciones e informáticos utilizados en Venezuela bajo el marco regulatorio de CONATEL."}},
+// ── NORMAS SECTORIALES ESPECIALES ──
+{n:"ISO 10816-3:2009",f:"1998 · Rev. 2009",nm:"Vibraciones Mecánicas — Evaluación de la Vibración de Máquinas por Medidas sobre Partes no Rotativas — Parte 3: Máquinas Industriales",s:"Mantenimiento · Industria · Metrología",k:"vibración máquinas mantenimiento predictivo monitoreo condición industrial análisis vibraciones",c:"Establece los criterios para evaluar la vibración de máquinas industriales in situ mediante mediciones en partes no rotativas (carcasas de rodamientos, soportes). Base para el mantenimiento predictivo por análisis de vibraciones.",p:["Venezuela","Colombia","Brasil","Argentina","México","España","Alemania","EE.UU.","Japón","Francia","India","China","Australia","Chile","Reino Unido"],v:{a:true,co:"COVENIN-ISO 10816-3:2009",d:"Adoptada por FONDONORMA. Ampliamente utilizada en Venezuela para el mantenimiento predictivo de maquinaria industrial en PDVSA, CVG, CORPOELEC, plantas petroquímicas y complejos industriales."}},
+{n:"ISO 22716:2007",f:"2007",nm:"Cosméticos — Buenas Prácticas de Fabricación (BPF) — Directrices sobre Buenas Prácticas de Fabricación",s:"Cosméticos · Farmacéutico",k:"cosméticos BPF buenas prácticas fabricación maquillaje perfumes higiene personal MPPS",c:"Directrices de buenas prácticas de fabricación (BPF/GMP) para la industria cosmética, cubriendo producción, control de calidad, almacenamiento y transporte de productos cosméticos.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","Francia","Italia","EE.UU.","Alemania","China","Japón","Brasil","India","Australia"],v:{a:true,co:"COVENIN-ISO 22716:2007",d:"Adoptada por FONDONORMA. Exigida por el MPPS para el registro y comercialización de productos cosméticos en Venezuela. Aplicada en industrias de higiene personal, perfumería y cuidado capilar venezolanas."}},
+{n:"ISO 34101-1:2019",f:"2019",nm:"Cacao Sostenible y Rastreable — Parte 1: Requisitos para las Organizaciones de Productores de Cacao",s:"Alimentos · Agricultura · Ambiental",k:"cacao chocolate sostenible exportación trazabilidad agricultores productores cacao fino de aroma Venezuela",c:"Establece los requisitos para que las organizaciones de productores de cacao puedan demostrar la sostenibilidad y trazabilidad del cacao producido, cubriendo aspectos económicos, sociales y ambientales.",p:["Venezuela","Ecuador","Colombia","Perú","Brasil","Costa de Marfil","Ghana","Indonesia","Camerún","Nigeria","México","República Dominicana","Madagascar","Papúa Nueva Guinea","Belize"],v:{a:true,co:"COVENIN-ISO 34101-1:2019",d:"Adoptada por FONDONORMA. De máxima relevancia para Venezuela como productor mundial de cacao fino de aroma de alta reputación. Aplicable a los productores cacaoteros venezolanos y cooperativas exportadoras que acceden a mercados de cacao premium y comercio justo."}},
+{n:"ISO 15270:2008",f:"2008",nm:"Plásticos — Directrices para la Valorización y la Recuperación de los Residuos de Plástico",s:"Ambiental · Industria · Residuos",k:"plásticos reciclaje residuos plástico valorización recuperación economía circular",c:"Directrices para la clasificación y valorización de residuos plásticos, cubriendo el reciclaje mecánico, químico y la recuperación energética. Aplicable en gestión de residuos, industria del reciclaje y productores de plásticos.",p:["Venezuela","Colombia","Brasil","México","Argentina","España","Alemania","Francia","EE.UU.","China","Japón","India","Australia","Reino Unido","Italia"],v:{a:true,co:"COVENIN-ISO 15270:2008",d:"Adoptada por FONDONORMA. Referencia para la industria del reciclaje de plásticos en Venezuela y para las políticas de gestión de residuos sólidos del MPPEA. Aplicable a empresas venezolanas de gestión y valorización de residuos plásticos."}},
+{n:"ISO 6892-1:2019",f:"1984 · Rev. 2019",nm:"Materiales Metálicos — Ensayo de Tracción — Parte 1: Método de Ensayo a Temperatura Ambiente",s:"Laboratorio · Materiales · Metrología",k:"tracción metales ensayo materiales acero resistencia mecánica laboratorio materiales metalmecánica",c:"Método de ensayo para determinar las propiedades mecánicas de materiales metálicos (resistencia a la tracción, límite elástico, alargamiento) a temperatura ambiente. Esencial para el control de calidad de materiales en construcción, fabricación mecánica y estructuras.",p:["Venezuela","Colombia","Brasil","México","Argentina","España","Alemania","EE.UU.","Japón","China","Francia","India","Australia","Chile","Reino Unido"],v:{a:true,co:"COVENIN-ISO 6892-1:2019",d:"Adoptada por FONDONORMA. Utilizada en laboratorios de materiales venezolanos (SIDOR, CONARCO, laboratorios universitarios) para ensayo de aceros estructurales y materiales metálicos usados en construcción, industria y petróleo."}},
+{n:"ISO 14798:2009",f:"2009",nm:"Ascensores, Escaleras Mecánicas y Pasillos Móviles — Metodología de Evaluación y Reducción del Riesgo",s:"Construcción · Seguridad · Edificación",k:"ascensores elevadores escaleras mecánicas seguridad evaluación riesgo edificios",c:"Establece la metodología para la evaluación y reducción del riesgo en ascensores, escaleras mecánicas y pasillos móviles. Aplicable en fabricantes, instaladores, inspectores y propietarios de instalaciones de transporte vertical.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","EE.UU.","Alemania","Francia","China","Japón","India","Australia","Reino Unido","Chile"],v:{a:true,co:"COVENIN-ISO 14798:2009",d:"Adoptada por FONDONORMA. Aplicable en Venezuela para la certificación e inspección de ascensores en edificios residenciales, comerciales y gubernamentales, bajo supervisión de los bomberos e inspectoría de obras de las alcaldías venezolanas."}},
+// ── GESTIÓN INTEGRADA ──
+{n:"ISO/IEC 27701:2019",f:"2019",nm:"Técnicas de Seguridad — Extensión de ISO/IEC 27001 e ISO/IEC 27002 para la Gestión de la Información de Privacidad",s:"Tecnología · Privacidad · Datos Personales",k:"privacidad datos personales GDPR protección datos RGPD privacy management PIMS Mensajes Datos",c:"Extensión de ISO 27001 específicamente para la gestión de la información de privacidad (PIMS). Para organizaciones que procesan datos personales y desean demostrar el cumplimiento de regulaciones de privacidad como GDPR.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","Alemania","Francia","EE.UU.","Reino Unido","Japón","China","Singapur","Australia","Chile"],v:{a:true,co:"COVENIN-ISO/IEC 27701:2019",d:"Adoptada por FONDONORMA. Relevante para organizaciones venezolanas que procesan datos personales, especialmente en el contexto del Decreto con Fuerza de Ley sobre Mensajes de Datos y Firmas Electrónicas y en preparación para una futura Ley de Protección de Datos Personales en Venezuela."}},
+{n:"ISO 13053-1:2011",f:"2011",nm:"Métodos Cuantitativos en la Mejora de Procesos — Seis Sigma — Parte 1: Metodología DMAIC",s:"Gestión · Calidad · Mejora Continua",k:"seis sigma six sigma DMAIC DFSS mejora procesos lean reducción defectos calidad",c:"Define la metodología DMAIC (Definir, Medir, Analizar, Mejorar, Controlar) del Seis Sigma para la mejora de procesos existentes. Aplicable en manufactura, servicios financieros, salud y cualquier sector que busque reducir defectos y variabilidad.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","EE.UU.","Alemania","Japón","China","India","Francia","Australia","Reino Unido","Chile"],v:{a:true,co:"COVENIN-ISO 13053-1:2011",d:"Adoptada por FONDONORMA. Referencia para programas de Seis Sigma en empresas venezolanas de manufactura, banca y telecomunicaciones que buscan reducir variabilidad y mejorar la calidad de sus procesos y servicios."}},
+{n:"ISO 18091:2019",f:"2014 · Rev. 2019",nm:"Sistemas de Gestión de la Calidad — Directrices para la Aplicación de la ISO 9001 en el Gobierno Local",s:"Gestión · Gobernanza · Gobierno Local",k:"gobierno local alcaldías municipios gobernación calidad gestión pública servicios públicos",c:"Directrices específicas para que los gobiernos locales (alcaldías, municipios) implementen un Sistema de Gestión de la Calidad basado en ISO 9001, adaptado a las particularidades del sector público local.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","EE.UU.","Chile","Perú","Ecuador","India","China","Sudáfrica","Marruecos","Turquía"],v:{a:true,co:"COVENIN-ISO 18091:2019",d:"Adoptada por FONDONORMA. Aplicable en alcaldías y gobernaciones venezolanas que implementan sistemas de gestión de calidad en la prestación de servicios públicos municipales, bajo el marco de la LOPPM (Ley Orgánica del Poder Público Municipal)."}},
+{n:"ISO 20400:2017",f:"2017",nm:"Compras Sostenibles — Orientación",s:"Compras · Sostenibilidad · Gobernanza",k:"compras sostenibles adquisiciones sostenibilidad licitaciones contratación pública proveedores verdes",c:"Proporciona orientación para integrar la sostenibilidad en los procesos de compras de las organizaciones, cubriendo aspectos ambientales, sociales y económicos en la selección de proveedores y la adquisición de bienes y servicios.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","Alemania","Francia","EE.UU.","Reino Unido","Japón","Australia","India","China","Chile","Singapur"],v:{a:true,co:"COVENIN-ISO 20400:2017",d:"Adoptada por FONDONORMA. Relevante para organismos del Estado venezolano en sus procesos de contratación pública bajo la Ley de Contrataciones Públicas, y para empresas privadas que integran criterios de sostenibilidad en su cadena de suministro."}}
+,
+// ── NAVAL Y MARÍTIMO ──
+{n:"ISO 28005-2:2011",f:"2011",nm:"Buques y Tecnología Marina — Despacho Electrónico de Buques (EPC) — Parte 2: Elementos de Datos Básicos",s:"Naval · Marítimo · Logística",k:"buques barcos marina marítimo despacho portuario EPC puerto naviero capitanía",c:"Especifica los elementos de datos básicos para el intercambio electrónico de información en el despacho portuario de buques, facilitando el tráfico de información entre las autoridades portuarias, aduaneras y los agentes navieros. Aplicable en puertos, agencias navieras y autoridades de control marítimo.",p:["Venezuela","Colombia","Panamá","Brasil","Chile","España","Alemania","Países Bajos","Singapur","EE.UU.","China","Japón","Francia","Reino Unido","Grecia"],v:{a:true,co:"COVENIN-ISO 28005-2:2011",d:"Adoptada por FONDONORMA. Aplicable en los puertos venezolanos de Puerto Cabello, La Guaira, Maracaibo y Güiria, bajo la supervisión del INEA (Instituto Nacional de los Espacios Acuáticos) y en operaciones del SENIAT para el despacho aduanal marítimo."}},
+{n:"ISO 30000:2009",f:"2009",nm:"Buques y Tecnología Marina — Sistemas de Gestión de Reciclaje de Buques — Especificaciones para las Instalaciones de Reciclaje de Buques",s:"Naval · Marítimo · Ambiental",k:"reciclaje buques desguace chatarra naval barcos residuos IMO Hong Kong",c:"Establece los requisitos para el sistema de gestión de las instalaciones de reciclaje de buques, cubriendo la seguridad, la salud de los trabajadores y la gestión ambiental durante el desguace y reciclaje de embarcaciones. Complementa el Convenio de Hong Kong de la OMI.",p:["Venezuela","Bangladesh","India","China","Turquía","Pakistán","Brasil","España","Países Bajos","EE.UU.","Grecia","Noruega","Japón","Singapur","Corea del Sur"],v:{a:true,co:"COVENIN-ISO 30000:2009",d:"Adoptada por FONDONORMA. Aplicable para las instalaciones de desguace naval en Venezuela bajo el marco regulatorio del INEA y el Ministerio del Poder Popular para Transporte Acuático. Relevante para la gestión ambiental de residuos de buques en el Lago de Maracaibo y la Costa venezolana."}},
+{n:"ISO 13702:2015",f:"1999 · Rev. 2015",nm:"Industrias del Petróleo y Gas Natural — Control y Mitigación de Incendios y Explosiones en Instalaciones de Producción Offshore — Requisitos y Directrices",s:"Naval · Petróleo · Seguridad · Offshore",k:"offshore plataformas incendio explosión petróleo gas instalaciones marinas seguridad PDVSA",c:"Establece los requisitos y directrices para el control y mitigación de incendios y explosiones en instalaciones de producción offshore de petróleo y gas. Aplicable en plataformas fijas y flotantes, sistemas de producción submarinos y embarcaciones de producción.",p:["Venezuela","Noruega","Arabia Saudita","EE.UU.","Brasil","Reino Unido","Nigeria","Angola","Países Bajos","Australia","México","Colombia","China","Rusia","Malasia"],v:{a:true,co:"COVENIN-ISO 13702:2015",d:"Adoptada por FONDONORMA. De aplicación directa en las instalaciones offshore de PDVSA en el Golfo de Venezuela, Lago de Maracaibo y en los proyectos de la Faja Petrolífera del Orinoco con componentes marinos y lacustres."}},
+{n:"ISO 15544:2000",f:"2000",nm:"Industrias del Petróleo y Gas Natural — Instalaciones de Producción Offshore — Requisitos y Directrices para la Respuesta a Emergencias",s:"Naval · Petróleo · Seguridad · Offshore",k:"emergencias offshore petróleo respuesta emergencia evacuación salvamento plataformas PDVSA",c:"Proporciona los requisitos y directrices para la planificación y gestión de la respuesta a emergencias en instalaciones de producción offshore, incluyendo evacuación, rescate y respuesta a derrames. Aplicable en plataformas fijas, flotantes y unidades móviles de perforación.",p:["Venezuela","Noruega","EE.UU.","Brasil","Reino Unido","Nigeria","Angola","Países Bajos","Arabia Saudita","Australia","México","Colombia","China","Canadá","Rusia"],v:{a:true,co:"COVENIN-ISO 15544:2000",d:"Adoptada por FONDONORMA. Referencia para los planes de emergencia de PDVSA en instalaciones offshore y lacustres venezolanas, complementando las obligaciones bajo el MINPPEE y las normas de seguridad industrial del INPSASEL."}},
+{n:"ISO 20519:2017",f:"2017",nm:"Buques y Tecnología Marina — Especificación para el Abastecimiento de Combustible (Bunkering) de Buques Propulsados por Gas Natural Licuado (GNL)",s:"Naval · Marítimo · Energía · Gas",k:"GNL bunkering combustible buques gas natural licuado propulsión naval terminal gasífero",c:"Establece los requisitos para las operaciones de abastecimiento de combustible GNL (bunkering) en puertos y terminales a buques propulsados por gas natural licuado. Cubre seguridad, equipos, procedimientos y documentación.",p:["Venezuela","Noruega","Países Bajos","EE.UU.","China","Japón","Corea del Sur","Singapur","Australia","Francia","España","Bélgica","Alemania","Brasil","Grecia"],v:{a:true,co:"COVENIN-ISO 20519:2017",d:"Adoptada por FONDONORMA. De alta relevancia para Venezuela como productor de gas natural, aplicable en los terminales marítimos gasíferos venezolanos como Puerto José y Güiria, y en los proyectos de propulsión naval a GNL bajo el marco del MPPEE y el INEA."}},
+{n:"ISO 10855-1:2018",f:"2018",nm:"Contenedores Offshore y Conjuntos de Elevación Asociados — Parte 1: Diseño, Fabricación y Marcado de los Contenedores Offshore",s:"Naval · Offshore · Logística",k:"contenedores offshore elevación grúa plataformas carga offshore crane lifting",c:"Establece los requisitos para el diseño, fabricación, ensayo y marcado de contenedores offshore utilizados para el transporte de carga y materiales hacia y desde instalaciones offshore. Aplicable en operaciones de abastecimiento logístico a plataformas petroleras.",p:["Venezuela","Noruega","EE.UU.","Brasil","Reino Unido","Nigeria","Angola","Países Bajos","Arabia Saudita","Australia","México","Colombia","China","Rusia","Malasia"],v:{a:true,co:"COVENIN-ISO 10855-1:2018",d:"Adoptada por FONDONORMA. Aplicable en las operaciones logísticas offshore de PDVSA y sus contratistas en el Lago de Maracaibo, Golfo de Venezuela y zona costera, para el transporte de materiales y equipos a instalaciones de producción."}},
+{n:"ISO 19019:2005",f:"2005",nm:"Buques de Alta Mar y Tecnología Marina — Instrucciones para las Actividades a Bordo de Buques — Requisitos para la Seguridad en Operaciones de Dique Seco",s:"Naval · Marítimo · Seguridad",k:"dique seco reparación buques varada mantenimiento naval astillero",c:"Establece los requisitos de seguridad para las operaciones de mantenimiento y reparación de buques en dique seco. Aplicable en astilleros navales, instalaciones de reparación y operadores de diques secos y flotantes.",p:["Venezuela","Colombia","Brasil","España","China","Corea del Sur","Japón","Alemania","Países Bajos","EE.UU.","Singapur","Grecia","India","Turquía","Ucrania"],v:{a:true,co:"COVENIN-ISO 19019:2005",d:"Adoptada por FONDONORMA. Aplicable en los astilleros venezolanos de DIANCA (Diques y Astilleros Nacionales) en Puerto Cabello y en instalaciones de reparación naval del Lago de Maracaibo, bajo supervisión del INEA."}},
+{n:"ISO 484-1:2015",f:"1981 · Rev. 2015",nm:"Construcción Naval — Hélices Marinas de Paso Fijo — Parte 1: Buques de Longitud Mayor o Igual a 100 m",s:"Naval · Marítimo · Construcción",k:"hélices propulsión naval embarcaciones buques propelas astillero construcción",c:"Especifica las tolerancias geométricas y los requisitos de calidad para la fabricación de hélices marinas de paso fijo para buques de más de 100 metros de eslora. Base para el control de calidad en la manufactura de sistemas de propulsión naval.",p:["Venezuela","China","Corea del Sur","Japón","Alemania","Países Bajos","España","EE.UU.","Brasil","India","Italia","Noruega","Finlandia","Polonia","Ucrania"],v:{a:true,co:"COVENIN-ISO 484-1:2015",d:"Adoptada por FONDONORMA. Referencia técnica para DIANCA y talleres de reparación naval venezolanos en la fabricación y verificación de sistemas de propulsión de la flota pesquera, petrolera y de cabotaje venezolana."}},
+// ── AEROESPACIAL ──
+{n:"EN 9100:2018 / AS9100D",f:"1999 · Rev. 2018 (basada en ISO 9001)",nm:"Sistemas de Gestión de la Calidad — Requisitos para Organizaciones de Aviación, Espacio y Defensa",s:"Aeroespacial · Aviación · Defensa",k:"aviación aeroespacial defensa aeronaves mantenimiento MRO FAA EASA IAQG certificación aeronáutica",c:"Norma de gestión de la calidad específica para la industria aeroespacial, de aviación y defensa, basada en ISO 9001 con requisitos adicionales del sector. Exigida por reguladores de aviación civil (FAA, EASA) y contratos de defensa en todo el mundo para fabricantes, MRO (mantenimiento, reparación y revisión) y proveedores de la cadena aeroespacial.",p:["Venezuela","EE.UU.","Francia","Alemania","Reino Unido","España","Italia","Brasil","Canadá","China","Japón","India","Australia","Rusia","México"],v:{a:true,co:"Adoptada por referencia en Venezuela",d:"Adoptada por referencia técnica para la aviación venezolana. El INAC (Instituto Nacional de Aeronáutica Civil) y la FANB (Fuerza Armada Nacional Bolivariana) utilizan este estándar como referencia en la certificación de proveedores de mantenimiento aeronáutico y en contratos de servicios a aeronaves civiles y militares venezolanas."}},
+{n:"ISO 21384-3:2019",f:"2019",nm:"Sistemas de Aeronaves no Tripuladas (UAS/Drones) — Parte 3: Operaciones en Aviación General",s:"Aeroespacial · Aviación · UAS · Drones",k:"drones UAS RPAS aeronaves no tripuladas UAV vuelo regulación aéreo operaciones",c:"Establece los requisitos y las directrices para las operaciones de sistemas de aeronaves no tripuladas (UAS/drones) en el espacio aéreo de aviación general, incluyendo seguridad, calificación de operadores, gestión del espacio aéreo y documentación.",p:["Venezuela","Colombia","EE.UU.","Francia","Alemania","China","Japón","España","Brasil","México","Australia","Reino Unido","Singapur","India","Países Bajos"],v:{a:true,co:"COVENIN-ISO 21384-3:2019",d:"Adoptada por FONDONORMA. Relevante para el marco regulatorio venezolano de drones bajo el INAC (Resoluciones sobre RPAS). Aplicable a operadores de drones civiles para inspección de infraestructura, agricultura de precisión, fotografía aérea y cartografía en Venezuela."}},
+{n:"ISO 10007:2017",f:"1995 · Rev. 2017",nm:"Gestión de la Calidad — Directrices para la Gestión de la Configuración",s:"Aeroespacial · Defensa · Gestión · TI",k:"gestión configuración change management ingeniería sistemas control cambios hardware software aeroespacial",c:"Proporciona directrices para la gestión de la configuración de sistemas complejos, especialmente relevante en industrias aeroespacial, de defensa, TI y manufactura de alta precisión. Asegura la trazabilidad de cambios en productos, sistemas y documentación técnica a lo largo del ciclo de vida.",p:["Venezuela","EE.UU.","Francia","Alemania","Reino Unido","Japón","China","España","Brasil","Canadá","Italia","Australia","India","Suecia","Israel"],v:{a:true,co:"COVENIN-ISO 10007:2017",d:"Adoptada por FONDONORMA. Aplicable en Venezuela para proyectos de ingeniería de sistemas complejos (telecomunicaciones, infraestructura energética, proyectos aeronáuticos de la FANB) y en la gestión del ciclo de vida de sistemas de TI en organismos públicos venezolanos."}},
+{n:"ISO 14620-1:2018",f:"2003 · Rev. 2018",nm:"Sistemas Espaciales — Requisitos de Seguridad — Parte 1: Requisitos para Sistemas de Lanzamiento",s:"Aeroespacial · Espacio · Seguridad",k:"espacio cohetes lanzamiento satélites sistemas espaciales seguridad agencia espacial",c:"Establece los requisitos de seguridad para los sistemas de lanzamiento espacial, cubriendo el análisis de riesgos, los controles de seguridad y los procedimientos de emergencia para vehículos de lanzamiento, instalaciones y operaciones espaciales.",p:["EE.UU.","Rusia","Francia","China","Japón","India","Europa (ESA)","Brasil","Israel","Canadá","Ucrania","Corea del Sur","Emiratos Árabes","Nueva Zelanda","Argentina"],v:{a:false,co:"N/A",d:"Norma de referencia técnica internacional para agencias espaciales. Venezuela no dispone de programa espacial de lanzamiento propio. Aplicable como referencia técnica para el VENESAT-1 (satélite venezolano) y para futuras iniciativas espaciales del Estado venezolano bajo el MPPCTII."}},
+{n:"ISO 9241-210:2019",f:"2010 · Rev. 2019",nm:"Ergonomía de la Interacción Humano-Sistema — Parte 210: Diseño Centrado en el Ser Humano para los Sistemas Interactivos",s:"Aeroespacial · TI · Ergonomía",k:"UX diseño centrado usuario ergonomía interfaces HMI usabilidad cockpit cabina piloto sistemas interactivos",c:"Establece los principios y actividades del diseño centrado en el ser humano (DCH/HCD) para sistemas interactivos, incluyendo software, hardware e interfaces de usuario. Aplicada en cabinas de aeronaves, salas de control, diseño de software y cualquier interfaz humano-máquina.",p:["Venezuela","EE.UU.","Alemania","Francia","Japón","Reino Unido","España","Brasil","China","Corea del Sur","Suecia","Países Bajos","Australia","Canadá","Singapur"],v:{a:true,co:"COVENIN-ISO 9241-210:2019",d:"Adoptada por FONDONORMA. Aplicable en Venezuela para el diseño de interfaces de sistemas de control industrial (PDVSA, CORPOELEC), sistemas de información gubernamentales, aplicaciones de atención al ciudadano y en el diseño de cabinas de equipos de transporte venezolanos."}},
+// ── NUCLEAR ──
+{n:"ISO 921:1997",f:"1997",nm:"Energía Nuclear — Vocabulario",s:"Nuclear · Energía",k:"nuclear vocabulario terminología energía nuclear reactor fisión radiación átomo",c:"Define los términos y definiciones fundamentales utilizados en el campo de la energía nuclear, la tecnología de reactores, la protección radiológica y el ciclo del combustible nuclear. Referencia terminológica para toda la familia de normas ISO en el sector nuclear.",p:["Venezuela","Francia","EE.UU.","Rusia","China","Japón","Alemania","Reino Unido","Corea del Sur","India","Brasil","Canadá","Suiza","Bélgica","Ucrania"],v:{a:true,co:"COVENIN-ISO 921:1997",d:"Adoptada por FONDONORMA como vocabulario de referencia para actividades nucleares en Venezuela. Aplicable en el IVIC (Instituto Venezolano de Investigaciones Científicas) y en el IAEA-TC venezolano (programa de cooperación técnica nuclear con el OIEA)."}},
+{n:"ISO 2919:2012",f:"1980 · Rev. 2012",nm:"Protección Radiológica — Fuentes Radiactivas Selladas — Requisitos Generales y Clasificación",s:"Nuclear · Radiología · Seguridad",k:"fuentes radiactivas selladas protección radiológica gammagrafía irradiación industrial gauges IVIC MPPS",c:"Establece los requisitos generales y el sistema de clasificación para las fuentes radiactivas selladas usadas en gammagrafía industrial, irradiadores médicos, medidores nucleares (gauges) y sistemas de calibración. Cubre pruebas de integridad y resistencia de la cápsula.",p:["Venezuela","Colombia","Brasil","México","Argentina","España","Francia","Alemania","EE.UU.","Rusia","China","Japón","India","Australia","Reino Unido"],v:{a:true,co:"COVENIN-ISO 2919:2012",d:"Adoptada por FONDONORMA. Aplicable en Venezuela para las fuentes radiactivas usadas en gammagrafía industrial por PDVSA y contratistas, medidores de nivel en industria petroquímica y equipos de radioterapia bajo supervisión del MPPS e IVIC. Exigida por la Ley de Uso Pacífico de la Energía Atómica venezolana."}},
+{n:"ISO 9978:2021",f:"1992 · Rev. 2021",nm:"Protección Radiológica — Fuentes Radiactivas Selladas — Métodos de Ensayo de Estanqueidad",s:"Nuclear · Radiología · Laboratorio",k:"fuentes radiactivas selladas ensayo estanqueidad fuga contaminación nuclear gammagrafía",c:"Especifica los métodos de ensayo para verificar la integridad de la cápsula de las fuentes radiactivas selladas y detectar posibles fugas de material radiactivo. Aplicable en laboratorios de metrología de radiaciones y como requisito de seguridad radiológica.",p:["Venezuela","Colombia","México","Brasil","Argentina","España","Francia","Alemania","EE.UU.","Rusia","China","Japón","India","Australia","Reino Unido"],v:{a:true,co:"COVENIN-ISO 9978:2021",d:"Adoptada por FONDONORMA. Aplicable en Venezuela para los programas de control de fuentes radiactivas selladas administradas por el MPPS, el IVIC y por empresas usuarias de equipos de gammagrafía industrial bajo el programa de seguridad radiológica venezolano."}},
+{n:"ISO 11665-4:2020",f:"2012 · Rev. 2020",nm:"Medición de la Radiactividad en el Medio Ambiente — Radón 222 — Parte 4: Método de Medición Integrada de la Concentración Media en el Aire",s:"Nuclear · Ambiental · Radiología",k:"radón gas radiactivo medición ambiental interior edificios contaminación radiológica",c:"Especifica el método de medición integrada de la concentración media de radón-222 en el aire en interiores de edificios y locales de trabajo. El radón es un gas radiactivo natural que constituye la principal fuente de exposición radiológica de la población en espacios cerrados.",p:["Venezuela","Colombia","Brasil","México","España","Francia","Alemania","EE.UU.","Reino Unido","República Checa","Finlandia","Austria","Suecia","Suiza","China"],v:{a:true,co:"COVENIN-ISO 11665-4:2020",d:"Adoptada por FONDONORMA. Aplicable en Venezuela para la evaluación del radón en edificios con materiales de construcción potencialmente emisores (granitos, puzolanas volcánicas) y en zonas geológicamente activas, bajo supervisión del IVIC y el MPPS."}},
+{n:"ISO 12807:1996",f:"1996",nm:"Transporte Seguro de Materiales Radiactivos — Ensayos de Estanqueidad de los Bultos",s:"Nuclear · Transporte · Seguridad",k:"transporte materiales radiactivos nuclear bultos embalaje seguridad OIEA SENIAT",c:"Establece los procedimientos de ensayo de estanqueidad para los bultos de material radiactivo, complementando las regulaciones de transporte de la OIEA (Regulaciones SS-6). Aplicable en fabricantes de embalajes para material radiactivo, instituciones que transportan fuentes y autoridades reguladoras.",p:["Venezuela","Colombia","Brasil","México","Argentina","España","Francia","Alemania","EE.UU.","Rusia","China","Japón","India","Australia","Canadá"],v:{a:true,co:"COVENIN-ISO 12807:1996",d:"Adoptada por FONDONORMA. Aplicable en Venezuela para el transporte de materiales radiactivos (fuentes de gammagrafía, materiales médicos, residuos nucleares) bajo las regulaciones del MPPS, el INEA (transporte marítimo) y el SENIAT para importaciones nucleares."}},
+{n:"ISO 17873:2004",f:"2004",nm:"Instalaciones Nucleares — Criterios para el Diseño y la Operación de los Sistemas de Ventilación de las Instalaciones Nucleares Distintas de los Reactores",s:"Nuclear · Construcción · Seguridad",k:"ventilación nuclear instalaciones diseño sistema HVAC nuclear laboratorio IVIC",c:"Establece los criterios para el diseño y la operación de los sistemas de ventilación de instalaciones nucleares distintas de los reactores (laboratorios, instalaciones de procesado de material radiactivo, plantas de tratamiento de residuos). Cubre la prevención de contaminación radiológica del aire.",p:["Francia","EE.UU.","Rusia","China","Japón","Alemania","Reino Unido","Corea del Sur","India","Brasil","Argentina","Bélgica","Suiza","Suecia","Canadá"],v:{a:true,co:"COVENIN-ISO 17873:2004",d:"Adoptada por FONDONORMA. Aplicable en Venezuela para las instalaciones del IVIC con equipamiento nuclear, laboratorios de medicina nuclear del MPPS y para el Centro de Medicina Nuclear y Radioterapia (CMNR) venezolano, en el diseño de sus sistemas de ventilación de seguridad."}},
+{n:"ISO 7097-1:2015",f:"2004 · Rev. 2015",nm:"Tecnología del Combustible Nuclear — Determinación del Uranio en Soluciones, Materiales de Proceso y Productos — Parte 1: Métodos de Titulación Potenciométrica",s:"Nuclear · Laboratorio · Materiales",k:"uranio combustible nuclear análisis determinación laboratorio nuclear ciclo combustible",c:"Especifica los métodos analíticos para la determinación de la concentración de uranio en soluciones, materiales de proceso y productos del ciclo del combustible nuclear mediante titulación potenciométrica. Aplicable en laboratorios de tecnología de combustible nuclear y en salvaguardias nucleares.",p:["Francia","EE.UU.","Rusia","China","Japón","Alemania","Reino Unido","Canadá","India","Brasil","Kazajistán","Ucrania","Argentina","Australia","Suecia"],v:{a:false,co:"Referencia técnica internacional",d:"Norma de referencia técnica para laboratorios analíticos nucleares. En Venezuela aplicable como referencia en el IVIC para programas de investigación y en el marco de los compromisos de salvaguardias del OIEA suscritos por Venezuela (Protocolo Adicional)."}},
+// ── AGUAS RESIDUALES Y GESTIÓN DEL AGUA ──
+{n:"ISO 5667-1:2006",f:"1980 · Rev. 2006",nm:"Calidad del Agua — Muestreo — Parte 1: Orientación para el Diseño de los Programas de Muestreo y Técnicas de Muestreo",s:"Agua · Ambiental · Laboratorio",k:"muestreo agua ríos lagos embalses agua potable aguas residuales calidad agua INAMEH hidrología",c:"Proporciona orientación para el diseño de programas de muestreo de agua (superficial, subterránea, potable, residual, marina) y las técnicas de toma de muestras. Aplicable en laboratorios de calidad del agua, empresas de agua potable y saneamiento, y en estudios ambientales.",p:["Venezuela","Colombia","Brasil","México","Argentina","España","Alemania","Francia","EE.UU.","China","India","Australia","Reino Unido","Chile","Perú"],v:{a:true,co:"COVENIN-ISO 5667-1:2006",d:"Adoptada por FONDONORMA. Aplicable en Venezuela para el muestreo de cuerpos de agua por el INAMEH (Instituto Nacional de Meteorología e Hidrología), HIDROVEN, CORPOELEC (embalses) y laboratorios de análisis de agua certificados por el SVCAL."}},
+{n:"ISO 5667-3:2018",f:"1985 · Rev. 2018",nm:"Calidad del Agua — Muestreo — Parte 3: Conservación y Manipulación de las Muestras de Agua",s:"Agua · Ambiental · Laboratorio",k:"muestras agua conservación preservación preservativos temperatura cadena custodia transporte muestras",c:"Especifica los requisitos para la conservación, manipulación y transporte de muestras de agua desde el punto de toma hasta el laboratorio, garantizando la integridad de las muestras para análisis físico-químicos y microbiológicos.",p:["Venezuela","Colombia","Brasil","México","Argentina","España","Alemania","Francia","EE.UU.","China","India","Australia","Reino Unido","Chile","Perú"],v:{a:true,co:"COVENIN-ISO 5667-3:2018",d:"Adoptada por FONDONORMA. Referencia obligatoria para laboratorios venezolanos acreditados ante el SVCAL que realizan análisis de calidad del agua. Aplicada por HIDROCAPITAL, HIDROVEN y laboratorios del MPPS en el control de la calidad del agua potable venezolana."}},
+{n:"ISO 6060:1989",f:"1975 · Rev. 1989",nm:"Calidad del Agua — Determinación de la Demanda Química de Oxígeno (DQO)",s:"Agua · Ambiental · Laboratorio",k:"DQO demanda química oxígeno aguas residuales vertidos efluentes contaminación orgánica",c:"Especifica el método de referencia para determinar la Demanda Química de Oxígeno (DQO) en muestras de agua residual e industrial. La DQO es un parámetro crítico para evaluar la contaminación orgánica de efluentes y el cumplimiento de límites de descarga.",p:["Venezuela","Colombia","Brasil","México","Argentina","España","Alemania","Francia","EE.UU.","China","India","Australia","Chile","Perú","Ecuador"],v:{a:true,co:"COVENIN-ISO 6060:1989",d:"Adoptada por FONDONORMA. Utilizada por laboratorios venezolanos acreditados para el análisis de efluentes industriales. Parámetro exigido por el Decreto 883 venezolano sobre normas para la clasificación y el control de la calidad de los cuerpos de agua y vertidos líquidos."}},
+{n:"ISO 7027-1:2016",f:"1984 · Rev. 2016",nm:"Calidad del Agua — Determinación de la Turbidez — Parte 1: Método Cuantitativo mediante Luz Atenuada",s:"Agua · Laboratorio · Metrología",k:"turbidez nefelometría agua turbia partículas suspensión agua potable NTU",c:"Especifica el método óptico para la determinación cuantitativa de la turbidez del agua mediante la medida de luz atenuada. La turbidez es un indicador fundamental de la calidad del agua potable, tratamiento de aguas y control de vertidos.",p:["Venezuela","Colombia","Brasil","México","Argentina","España","Alemania","Francia","EE.UU.","China","India","Australia","Chile","Perú","Ecuador"],v:{a:true,co:"COVENIN-ISO 7027-1:2016",d:"Adoptada por FONDONORMA. Parámetro analítico obligatorio bajo la norma venezolana de agua potable (COVENIN 1431) y en los laboratorios de HIDROVEN y HIDROCAPITAL para el control de calidad del agua distribuida a la población venezolana."}},
+{n:"ISO 10523:2008",f:"1994 · Rev. 2008",nm:"Calidad del Agua — Determinación del pH",s:"Agua · Laboratorio · Metrología",k:"pH acidez alcalinidad agua potable residuales control calidad hidrología",c:"Especifica los métodos electroquímicos para la determinación del pH del agua. El pH es el parámetro más básico y universal en el análisis de la calidad del agua, aplicable en agua potable, residual, industrial, superficial y subterránea.",p:["Venezuela","Colombia","Brasil","México","Argentina","España","Alemania","Francia","EE.UU.","China","India","Australia","Chile","Perú","Ecuador"],v:{a:true,co:"COVENIN-ISO 10523:2008",d:"Adoptada por FONDONORMA. Parámetro de control básico en todos los laboratorios venezolanos de calidad del agua. Aplicado por HIDROVEN, el MPPS y el MPPEA en el monitoreo de la calidad del agua potable, industrial y de cuerpos de agua superficiales venezolanos."}},
+{n:"ISO 14046:2014",f:"2014",nm:"Gestión Ambiental — Huella Hídrica — Principios, Requisitos y Directrices",s:"Agua · Ambiental · Sostenibilidad",k:"huella hídrica agua water footprint consumo agua evaluación hídrica estrés hídrico",c:"Establece los principios, requisitos y directrices para realizar una evaluación de la huella hídrica de productos, procesos y organizaciones, cuantificando el impacto potencial sobre el agua dulce. Aplicable en industria agroalimentaria, energía, manufactura y gestión de cuencas hidrográficas.",p:["Venezuela","Colombia","Brasil","México","Argentina","España","Alemania","Francia","EE.UU.","Australia","India","Chile","China","Países Bajos","Suecia"],v:{a:true,co:"COVENIN-ISO 14046:2014",d:"Adoptada por FONDONORMA. De alta relevancia para Venezuela dado el contexto de estrés hídrico en algunas regiones. Aplicable en la industria agroalimentaria exportadora, el sector minero y en las políticas de gestión hídrica de la ANA (Autoridad Nacional del Agua) venezolana."}},
+{n:"ISO 24510:2007",f:"2007",nm:"Actividades Relacionadas con los Servicios de Agua Potable y Saneamiento — Directrices para la Evaluación y para la Mejora del Servicio a los Usuarios",s:"Agua · Saneamiento · Servicios Públicos",k:"agua potable saneamiento alcantarillado servicio usuarios evaluación mejora HIDROVEN HIDROCAPITAL acueductos",c:"Proporciona directrices para la evaluación y mejora del servicio al usuario en las actividades de agua potable y saneamiento. Aplicable en empresas de servicios de agua, entes reguladores y organismos de gobierno responsables de la gestión de estos servicios.",p:["Venezuela","Colombia","Brasil","México","Argentina","España","Alemania","Francia","EE.UU.","Australia","Chile","Perú","India","Marruecos","Sudáfrica"],v:{a:true,co:"COVENIN-ISO 24510:2007",d:"Adoptada por FONDONORMA. Aplicable en Venezuela para las empresas hidrológicas regionales del sistema HIDROVEN (HIDROCAPITAL, HIDROLARA, HIDROANDES, etc.) como referencia para la evaluación y mejora de la prestación del servicio de agua potable y saneamiento."}},
+{n:"ISO 24511:2007",f:"2007",nm:"Actividades Relacionadas con los Servicios de Agua Potable y Saneamiento — Directrices para la Gestión de las Empresas de Saneamiento (Aguas Residuales)",s:"Agua · Saneamiento · Gestión",k:"saneamiento aguas residuales alcantarillado plantas tratamiento gestión empresas HIDROVEN MPPPI",c:"Directrices para la gestión de las empresas prestadoras de servicios de saneamiento (recolección, transporte y tratamiento de aguas residuales y pluviales). Cubre planificación, operación, mantenimiento y mejora de los sistemas de alcantarillado y plantas de tratamiento.",p:["Venezuela","Colombia","Brasil","México","Argentina","España","Alemania","Francia","EE.UU.","Australia","Chile","Perú","India","Marruecos","Japón"],v:{a:true,co:"COVENIN-ISO 24511:2007",d:"Adoptada por FONDONORMA. Aplicable en Venezuela para las empresas hidrológicas que operan sistemas de aguas residuales, bajo supervisión del MPPPI e INAPYMI. Referencia para la gestión de las plantas de tratamiento de aguas residuales venezolanas de HIDROVEN y municipios."}},
+{n:"ISO 24512:2007",f:"2007",nm:"Actividades Relacionadas con los Servicios de Agua Potable y Saneamiento — Directrices para la Gestión de las Empresas de Agua Potable",s:"Agua · Agua Potable · Gestión",k:"agua potable empresa gestión distribución HIDROVEN HIDROCAPITAL acueducto red distribución",c:"Directrices específicas para la gestión de las empresas prestadoras de servicios de agua potable, cubriendo la captación, tratamiento, almacenamiento y distribución de agua potable. Incluye indicadores de desempeño operativo, gestión de activos y relación con usuarios.",p:["Venezuela","Colombia","Brasil","México","Argentina","España","Alemania","Francia","EE.UU.","Australia","Chile","Perú","India","Marruecos","Japón"],v:{a:true,co:"COVENIN-ISO 24512:2007",d:"Adoptada por FONDONORMA. Referencia de gestión para el sistema HIDROVEN y sus empresas regionales (HIDROCAPITAL, HIDROLARA, HIDROANDES, HIDROPÁEZ, etc.) en la gestión del servicio de agua potable a la población venezolana."}},
+{n:"ISO 24518:2015",f:"2015",nm:"Actividades Relacionadas con los Servicios de Agua Potable y Saneamiento — Gestión de Crisis en las Empresas de Servicios de Agua",s:"Agua · Saneamiento · Continuidad · Emergencias",k:"crisis emergencias agua servicio agua potable contingencia gestión crisis interrupción servicio",c:"Proporciona directrices para la gestión de crisis en las empresas prestadoras de servicios de agua potable y saneamiento, incluyendo preparación para emergencias, respuesta ante interrupciones y recuperación del servicio tras desastres naturales, contaminación u otras disrupciones.",p:["Venezuela","Colombia","Brasil","México","Argentina","España","Alemania","Francia","EE.UU.","Australia","Chile","India","Marruecos","Japón","Sudáfrica"],v:{a:true,co:"COVENIN-ISO 24518:2015",d:"Adoptada por FONDONORMA. De alta relevancia para las empresas hidrológicas venezolanas ante la gestión de emergencias de suministro de agua. Aplicable en HIDROVEN e HIDROCAPITAL para la planificación de contingencias ante eventos de corte de suministro, contaminación o desastres naturales en Venezuela."}},
+{n:"ISO 30500:2018",f:"2018",nm:"Sistemas de Saneamiento no Conectados a la Red de Alcantarillado — Unidades de Tratamiento Integradas Prefabricadas",s:"Agua · Saneamiento · Ambiental",k:"saneamiento rural comunidades sin alcantarillado tratamiento in situ sanitarios rurales poblaciones dispersas",c:"Establece los requisitos para el diseño, fabricación, desempeño y ensayo de sistemas de tratamiento de aguas residuales no conectados a la red de alcantarillado (sanitarios autónomos prefabricados). Especialmente relevante para comunidades rurales, zonas dispersas e instalaciones temporales.",p:["Venezuela","Colombia","Brasil","México","Argentina","India","China","Kenia","Ghana","Bangladesh","Nepal","Indonesia","Filipinas","EE.UU.","Australia"],v:{a:true,co:"COVENIN-ISO 30500:2018",d:"Adoptada por FONDONORMA. De alta relevancia para las comunidades venezolanas rurales y pueblos indígenas sin acceso a sistemas de alcantarillado convencional. Aplicable en proyectos del Estado venezolano (GMBN, CLPP) para soluciones de saneamiento autónomo en comunidades dispersas del interior del país."}},
+{n:"ISO 11885:2007",f:"1996 · Rev. 2007",nm:"Calidad del Agua — Determinación de Elementos Seleccionados mediante Espectrometría de Emisión Óptica con Plasma de Acoplamiento Inductivo (ICP-OES)",s:"Agua · Laboratorio · Ambiental",k:"ICP-OES metales pesados agua análisis plomo arsénico cadmio mercurio contaminantes",c:"Especifica el método de análisis de metales y metaloides disueltos o totales en agua (potable, natural, residual, industrial) mediante ICP-OES, determinando simultáneamente múltiples elementos como arsénico, plomo, cadmio, cromo, mercurio y otros metales pesados.",p:["Venezuela","Colombia","Brasil","México","Argentina","España","Alemania","Francia","EE.UU.","China","India","Australia","Chile","Perú","Ecuador"],v:{a:true,co:"COVENIN-ISO 11885:2007",d:"Adoptada por FONDONORMA. Método analítico de referencia para laboratorios venezolanos acreditados que analizan metales pesados en aguas superficiales, efluentes mineros y petroleros. Aplicado por el MPPEA y el MPPS en el monitoreo de contaminación hídrica en zonas mineras del Arco Minero del Orinoco."}}
+];
+
+// ─── LÓGICA DE BÚSQUEDA ───────────────────────────────────────────────────────
+let currentFilter = '';
+
+function normalize(str){
+  return str.toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[\/\-]/g,' ');
+}
+
+function matches(item, q){
+  const t = normalize(q);
+  const terms = t.split(/\s+/).filter(Boolean);
+  const hay = normalize([item.n, item.nm, item.s, item.c, item.k||'', 
+    item.v.co, item.v.d, item.p.join(' ')].join(' '));
+  return terms.every(term => hay.includes(term));
+}
+
+function filterSector(el, sector){
+  document.querySelectorAll('.ftag').forEach(e=>e.classList.remove('on'));
+  el.classList.add('on');
+  currentFilter = sector;
+  doSearch();
+}
+
+function applyFilter(list){
+  if(!currentFilter) return list;
+  return list.filter(n => normalize(n.s).includes(normalize(currentFilter)));
+}
+
+function switchTab(name){
+  document.querySelectorAll('.tc').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.tb').forEach(e=>e.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+  if(name==='venezuela') renderVen();
+}
+
+function renderVen(){
+  const vp=document.getElementById('vp');
+  if(vp.children.length)return;
+  const ven=DB.filter(x=>x.v&&x.v.a);
+  vp.innerHTML='<div class="rh"><div class="rt">Normas ISO adoptadas en Venezuela (COVENIN-ISO)</div><div class="rc">'+ven.length+' normas</div></div>'+ven.map(n=>card(n)).join('');
+}
+
+document.getElementById('si').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
+document.getElementById('si').addEventListener('input',()=>{if(!document.getElementById('si').value.trim())doSearch();});
+
+function qs(q){
+  switchTab('search');
+  document.getElementById('si').value=q;
+  doSearch();
+}
+
+function doSearch(){
+  const q=document.getElementById('si').value.trim();
+  const ra=document.getElementById('ra'),rc=document.getElementById('rc'),rt=document.getElementById('rt');
+  let res = q ? DB.filter(n=>matches(n,q)) : [...DB];
+  res = applyFilter(res);
+  
+  if(q){
+    rt.textContent='Resultados para "'+q+'"';
+  } else if(currentFilter){
+    rt.textContent='Normas — '+currentFilter;
+  } else {
+    rt.textContent='Todas las normas ISO';
+  }
+  rc.textContent=res.length+' norma'+(res.length!==1?'s':'');
+  
+  if(!res.length){
+    ra.innerHTML='<div class="empty"><h3>Sin resultados para "'+q+'"</h3><p>Intenta con sinónimos, el número exacto (ej: 9001) o términos en inglés (ej: HACCP, SGSI, compliance).</p></div>';
+    return;
+  }
+  ra.innerHTML=res.map(n=>card(n)).join('');
+}
+
+function card(n){
+  const ph=n.p.map(p=>{
+    const iv=p.toLowerCase()==='venezuela';
+    return`<span class="ctag${iv?' ven':''}">${p}</span>`;
+  }).join('');
+  const vh=n.v&&n.v.a
+    ?`<div class="vbox"><div class="sl">🇻🇪 Venezuela — ${n.v.co}</div><p>${n.v.d}</p></div>`:'';
+  const numEsc = n.n.replace(/'/g,"&#39;");
+  const qBtn = '<button onclick="askGeminiAbout(\''+numEsc+'\')" style="margin-top:.75rem;background:transparent;border:1px solid #4285f4;color:#4285f4;padding:5px 13px;border-radius:20px;font-family:\'DM Sans\',sans-serif;font-size:12px;cursor:pointer;" onmouseover="this.style.background=\'#e8f0fe\'" onmouseout="this.style.background=\'transparent\'">✦ Preguntar a Gemini</button>';
+  return`<div class="card"><div class="ct"><span class="inum">${n.n}</span><span class="idate">${n.f}</span></div><div class="iname">${n.nm}</div><span class="sbadge">${n.s}</span><div style="margin-top:.65rem"><div class="sl">Casos de aplicación</div><div class="st">${n.c}</div></div><div class="sl">Países donde se aplica</div><div class="cw">${ph}</div>${vh}${qBtn}</div>`;
+}
+
+// ─── GEMINI ───────────────────────────────────────────────────────────────────
+var geminiKey = '';
+var geminiConnected = false;
+var chatHistory = [];
+var typingCounter = 0;
+var BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
+var activeModel = '';
+
+var SYS = 'Eres un experto consultor internacional en normas ISO, estandares de gestion y certificacion. '
+  + 'Tienes conocimiento profundo de todas las familias de normas ISO y su aplicacion practica en organizaciones de todo tipo. '
+  + 'Tienes especial conocimiento del contexto venezolano: el organismo FONDONORMA, el sistema COVENIN-ISO, el SVCAL, '
+  + 'la Ley del Sistema Venezolano para la Calidad de 2002, y como las normas ISO interactuan con la regulacion sectorial venezolana '
+  + '(SUDEBAN, CONATEL, INPSASEL, MPPS, PDVSA, BCV, SUNDDE, entre otros). '
+  + 'Responde siempre en espanol venezolano, con tono profesional, preciso y amigable. '
+  + 'Cuando hagas referencia a normas especificas, menciona su numero, nombre y version vigente. '
+  + 'Si la consulta requiere verificacion oficial, recomienda consultar fondonorma.com.ve o iso.org.';
+
+function tryLoadKey() {
+  try {
+    var k = localStorage.getItem('isopack_gkey');
+    if (k && k.length > 10) {
+      document.getElementById('gemKey').value = k;
+      geminiKey = k;
+      silentConnect(k);
+    }
+  } catch(e) {}
+}
+
+async function connectGemini() {
+  var inp = document.getElementById('gemKey');
+  var k = inp.value.trim();
+  var btn = document.querySelector('.btn-connect');
+
+  if (!k) { showSt('error', 'Ingresa tu clave API.'); return; }
+  if (!k.startsWith('AIza')) { showSt('error', 'La clave debe comenzar con AIza…'); return; }
+
+  btn.textContent = 'Consultando modelos…';
+  btn.disabled = true;
+  showSt('', '');
+
+  // Step 1: list available models for this key
+  try {
+    var listUrl = 'https://generativelanguage.googleapis.com/v1beta/models?key=' + k;
+    var lr = await fetch(listUrl);
+    if (!lr.ok) {
+      var lerr = await lr.json().catch(function(){return {};});
+      var lmsg = (lerr.error && lerr.error.message) ? lerr.error.message : 'Error desconocido';
+      if (lmsg.toLowerCase().indexOf('api key not valid') !== -1 || lmsg.toLowerCase().indexOf('invalid') !== -1) {
+        showSt('error', '✗ Clave inválida. Cópiala completa desde aistudio.google.com/app/apikey');
+      } else {
+        showSt('error', '✗ Error al verificar clave: ' + lmsg);
+      }
+      btn.textContent = 'Conectar'; btn.disabled = false; return;
+    }
+    var ldata = await lr.json();
+    var models = (ldata.models || []).map(function(m){ return m.name.replace('models/',''); });
+    var genModels = models.filter(function(m){ return m.indexOf('gemini') !== -1 && m.indexOf('flash') !== -1; });
+    if (genModels.length === 0) {
+      genModels = models.filter(function(m){ return m.indexOf('gemini') !== -1; });
+    }
+    if (genModels.length === 0) {
+      showSt('error', '✗ Esta clave no tiene acceso a ningún modelo Gemini. Modelos disponibles: ' + models.slice(0,5).join(', '));
+      btn.textContent = 'Conectar'; btn.disabled = false; return;
+    }
+
+    // Step 2: try each available model
+    var found = false;
+    var body = JSON.stringify({ contents:[{role:'user',parts:[{text:'OK'}]}], generationConfig:{maxOutputTokens:3} });
+    for (var i = 0; i < genModels.length; i++) {
+      activeModel = genModels[i];
+      btn.textContent = 'Probando ' + activeModel + '…';
+      try {
+        var turl = 'https://generativelanguage.googleapis.com/v1beta/models/' + activeModel + ':generateContent?key=' + k;
+        var tr = await fetch(turl, {method:'POST', headers:{'Content-Type':'application/json'}, body: body});
+        if (tr.ok) { found = true; break; }
+      } catch(e) { continue; }
+    }
+
+    if (found) {
+      geminiKey = k;
+      geminiConnected = true;
+      try { localStorage.setItem('isopack_gkey', k); localStorage.setItem('isopack_model', activeModel); } catch(e) {}
+      showSt('ok', '✓ Conectado · Modelo: ' + activeModel);
+      document.getElementById('chatStatus').textContent = '✦ Conectado';
+      document.getElementById('chatStatus').className = 'chat-status chat-on';
+      document.getElementById('btnSend').disabled = false;
+      document.getElementById('chatInput').placeholder = 'Escribe tu consulta sobre normas ISO…';
+      document.querySelector('.gem-config-head p').textContent = 'Modelo activo: ' + activeModel + ' · Gratuito';
+      addMsg('ai', '¡Hola! Conectado con ' + activeModel + '. Soy tu asistente especializado en normas ISO con enfoque venezolano. ¿En qué te puedo orientar?');
+    } else {
+      showSt('error', '✗ Modelos encontrados (' + genModels.join(', ') + ') pero ninguno respondió. Tu cuota puede estar en 0. Solución: en aistudio.google.com ve a Settings → verifica que Gemini API esté habilitada para tu región.');
+    }
+  } catch(e) {
+    showSt('error', '✗ Error de red: ' + e.message + '. Si abriste el archivo desde el teléfono, intenta con Chrome en lugar de otro navegador.');
+  }
+  btn.textContent = 'Conectar'; btn.disabled = false;
+}
+
+async function silentConnect(k) {
+  try {
+    var savedModel = '';
+    try { savedModel = localStorage.getItem('isopack_model') || ''; activeModel = savedModel; } catch(e) {}
+    if (!savedModel) return;
+    var body = JSON.stringify({contents:[{role:'user',parts:[{text:'OK'}]}], generationConfig:{maxOutputTokens:3}});
+    var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + savedModel + ':generateContent?key=' + k;
+    var r = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body: body});
+    if (r.ok) {
+      geminiKey = k; geminiConnected = true;
+      showSt('ok', '✓ Sesión restaurada · ' + savedModel);
+      document.getElementById('chatStatus').textContent = '✦ Conectado';
+      document.getElementById('chatStatus').className = 'chat-status chat-on';
+      document.getElementById('btnSend').disabled = false;
+      document.getElementById('chatInput').placeholder = 'Escribe tu consulta sobre normas ISO…';
+      addMsg('ai', 'Sesión restaurada con ' + savedModel + '. ¿En qué te puedo ayudar?');
+    }
+  } catch(e) {}
+}
+
+
+function showSt(type, msg) {
+  var el = document.getElementById('keyStatus');
+  el.style.display = msg ? 'block' : 'none';
+  el.className = 'key-status' + (type==='ok' ? ' key-ok' : type==='error' ? ' key-err' : '');
+  el.textContent = msg;
+}
+
+async function sendMsg() {
+  var input = document.getElementById('chatInput');
+  var text = input.value.trim();
+  if (!text || !geminiConnected) return;
+
+  addMsg('user', text);
+  input.value = '';
+  input.style.height = '52px';
+  document.getElementById('btnSend').disabled = true;
+
+  var tid = showTyping();
+  chatHistory.push({role:'user', parts:[{text: text}]});
+
+  var messages = [
+    {role:'user', parts:[{text: SYS + '\n\nEste es el inicio de la conversacion.'}]},
+    {role:'model', parts:[{text: 'Entendido. Estoy listo para asesorarte sobre normas ISO con enfoque venezolano.'}]}
+  ].concat(chatHistory);
+
+  try {
+    var body = JSON.stringify({
+      contents: messages,
+      generationConfig: {maxOutputTokens: 1200, temperature: 0.4, topP: 0.9}
+    });
+    var r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+activeModel+':generateContent?key='+geminiKey, {method:'POST', headers:{'Content-Type':'application/json'}, body: body});
+    removeTyping(tid);
+    if (r.ok) {
+      var d = await r.json();
+      var reply = (d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts && d.candidates[0].content.parts[0])
+        ? d.candidates[0].content.parts[0].text : 'Sin respuesta del modelo.';
+      chatHistory.push({role:'model', parts:[{text: reply}]});
+      addMsg('ai', reply);
+    } else {
+      var err = await r.json().catch(function(){return {};});
+      var msg = (err.error && err.error.message) ? err.error.message : 'Error desconocido';
+      addMsg('sys', 'Error de Gemini: ' + msg);
+    }
+  } catch(e) {
+    removeTyping(tid);
+    addMsg('sys', 'Error de conexion: ' + e.message);
+  }
+  document.getElementById('btnSend').disabled = false;
+  document.getElementById('chatInput').focus();
+}
+
+function addMsg(type, text) {
+  var msgs = document.getElementById('chatMsgs');
+  var div = document.createElement('div');
+  if (type === 'user') {
+    div.className = 'msg msg-user';
+    div.textContent = text;
+  } else if (type === 'ai') {
+    div.className = 'msg msg-ai';
+    var badge = document.createElement('span');
+    badge.className = 'gem-badge';
+    badge.textContent = '✦ Gemini · gemini-2.0-flash';
+    div.appendChild(badge);
+    var content = document.createElement('div');
+    var formatted = text
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.*?)\*/g, '<em>$1</em>')
+      .replace(/\n\n/g, '<br><br>')
+      .replace(/\n/g, '<br>');
+    content.innerHTML = formatted;
+    div.appendChild(content);
+  } else {
+    div.className = 'msg msg-sys';
+    div.textContent = text;
+  }
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  var id = 'tp-' + (++typingCounter);
+  var msgs = document.getElementById('chatMsgs');
+  var div = document.createElement('div');
+  div.className = 'typing';
+  div.id = id;
+  div.innerHTML = '<span></span><span></span><span></span>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  return id;
+}
+
+function removeTyping(id) {
+  var el = document.getElementById(id);
+  if (el) el.remove();
+}
+
+function handleKey(e) {
+  var ta = document.getElementById('chatInput');
+  ta.style.height = 'auto';
+  ta.style.height = Math.min(ta.scrollHeight, 120) + 'px';
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); }
+}
+
+function sendQuickQ(el) {
+  if (!geminiConnected) {
+    addMsg('sys', 'Primero conecta tu clave de Gemini arriba para usar el asistente.');
+    return;
+  }
+  document.getElementById('chatInput').value = el.textContent;
+  sendMsg();
+}
+
+function askGeminiAbout(normaNum) {
+  switchTab('gemini');
+  setTimeout(function() {
+    if (!geminiConnected) {
+      addMsg('sys', 'Conecta tu clave de Gemini y luego vuelve a intentarlo.');
+      return;
+    }
+    document.getElementById('chatInput').value = 'Explícame en detalle la norma ' + normaNum + ': su alcance completo, cómo se implementa paso a paso, cuánto cuesta certificarse en Venezuela con FONDONORMA, y cuáles son los organismos venezolanos competentes para su supervisión.';
+    sendMsg();
+  }, 300);
+}
+
+
+// Init
+(function(){
+  const rc=document.getElementById('rc');
+  rc.textContent=DB.length+' normas disponibles';
+  document.getElementById('ra').innerHTML=DB.map(n=>card(n)).join('');
+  loadSavedKey();
+})();
+</script>
+</body>
+</html>
